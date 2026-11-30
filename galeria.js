@@ -1,4 +1,4 @@
-/* Renderiza las fotos y videos de proyectos.js. No necesitas editarlo. */
+/* Renderiza las capturas y los recorridos definidos en proyectos.js. */
 (() => {
   "use strict";
 
@@ -6,8 +6,14 @@
   const dialog = document.querySelector("#visor-imagen");
   const largeImage = document.querySelector("#visor-foto");
   const largeTitle = document.querySelector("#visor-titulo");
+  const closeButton = dialog?.querySelector(".visor-cerrar");
+  const hasViewer = Boolean(dialog && largeImage && largeTitle && closeButton && typeof dialog.showModal === "function");
+  let returnFocus = null;
+  let viewerRequest = 0;
+  let imageLoader = null;
+  let viewerStatus = null;
 
-  // Acepta enlaces web y rutas relativas. No acepta código como URL.
+  // Acepta enlaces web y rutas relativas; nunca ejecuta código de una URL.
   function safeURL(value, onlyWeb = false) {
     if (typeof value !== "string" || !value.trim()) return null;
     try {
@@ -15,8 +21,14 @@
       const web = ["http:", "https:"].includes(url.protocol);
       const relative = !/^[a-z][a-z\d+.-]*:/i.test(value.trim());
       const local = location.protocol === "file:" && relative && url.protocol === "file:";
-      return (web || (!onlyWeb && local)) ? url : null;
-    } catch { return null; }
+      return web || (!onlyWeb && local) ? url : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function textValue(value, fallback = "") {
+    return typeof value === "string" && value.trim() ? value.trim() : fallback;
   }
 
   function describeMedia(entry) {
@@ -24,45 +36,105 @@
     if (!value || typeof value !== "object") return null;
     const url = safeURL(value.src);
     if (!url) return null;
+    const detail = {
+      original: url.href,
+      alt: textValue(value.alt),
+      label: textValue(value.label),
+      poster: safeURL(value.poster)?.href || "",
+    };
     const host = url.hostname.toLowerCase();
     let youtubeId = null;
     if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)) {
       youtubeId = url.searchParams.get("v");
       if (!youtubeId && /^\/(embed|shorts|live)\//.test(url.pathname)) youtubeId = url.pathname.split("/")[2];
-    } else if (host === "youtu.be" || host === "www.youtu.be") {
+    } else if (["youtu.be", "www.youtu.be"].includes(host)) {
       youtubeId = url.pathname.split("/")[1];
     }
     if (youtubeId && /^[a-zA-Z0-9_-]{11}$/.test(youtubeId)) {
-      return { type: "youtube", src: `https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`, original: url.href, alt: value.alt };
+      return { ...detail, type: "youtube", src: `https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0` };
     }
-    const video = /\.(mp4|webm|ogv|ogg)$/i.test(url.pathname) || value.tipo === "video";
-    return { type: video ? "video" : "image", src: url.href, original: url.href, alt: value.alt };
+    const video = /\.(mp4|webm|mov|m4v|ogv|ogg)$/i.test(url.pathname) || value.tipo === "video";
+    return { ...detail, type: video ? "video" : "image", src: url.href };
   }
 
-  function node(tag, className, text) {
+  function node(tag, className = "", text = "") {
     const element = document.createElement(tag);
     if (className) element.className = className;
     if (text) element.textContent = text;
     return element;
   }
 
-  function openImage(src, alt, caption) {
-    largeImage.src = src;
-    largeImage.alt = alt;
-    largeTitle.textContent = caption;
-    dialog.showModal();
-    document.body.classList.add("visor-abierto");
+  function fileLink(src, label = "Abrir archivo original") {
+    const link = node("a", "", label);
+    link.href = src;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
   }
 
-  if (dialog) {
-    dialog.querySelector(".visor-cerrar").addEventListener("click", () => dialog.close());
+  function cancelImageLoader() {
+    if (!imageLoader) return;
+    imageLoader.onload = null;
+    imageLoader.onerror = null;
+    imageLoader.removeAttribute("src");
+    imageLoader = null;
+  }
+
+  function openImage(src, alt, caption, trigger) {
+    if (!hasViewer) return;
+    const request = ++viewerRequest;
+    cancelImageLoader();
+    returnFocus = trigger;
+    largeTitle.textContent = caption;
+    largeImage.alt = alt;
+    largeImage.hidden = true;
+    largeImage.removeAttribute("src");
+    viewerStatus.textContent = "Cargando imagen…";
+    viewerStatus.hidden = false;
+    if (!dialog.open) dialog.showModal();
+    document.body.classList.add("visor-abierto");
+    closeButton.focus({ preventScroll: true });
+
+    // Cada apertura tiene su propia carga: una respuesta anterior no reemplaza la actual.
+    const loader = new Image();
+    imageLoader = loader;
+    loader.onload = () => {
+      if (request !== viewerRequest || !dialog.open) return;
+      largeImage.src = src;
+      largeImage.hidden = false;
+      viewerStatus.hidden = true;
+      imageLoader = null;
+    };
+    loader.onerror = () => {
+      if (request !== viewerRequest || !dialog.open) return;
+      viewerStatus.replaceChildren(
+        document.createTextNode("No se pudo cargar esta imagen. "),
+        fileLink(src),
+      );
+      imageLoader = null;
+    };
+    loader.src = src;
+  }
+
+  if (hasViewer) {
+    viewerStatus = node("p", "visor-estado");
+    viewerStatus.setAttribute("role", "status");
+    viewerStatus.hidden = true;
+    largeImage.before(viewerStatus);
+    closeButton.addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", (event) => {
       const bounds = dialog.getBoundingClientRect();
       if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
     });
     dialog.addEventListener("close", () => {
+      ++viewerRequest;
+      cancelImageLoader();
       document.body.classList.remove("visor-abierto");
       largeImage.removeAttribute("src");
+      largeImage.hidden = true;
+      viewerStatus.hidden = true;
+      if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+      returnFocus = null;
     });
   }
 
@@ -70,7 +142,8 @@
     const key = gallery.dataset.galeria;
     const config = settings[key] || {};
     const card = gallery.closest(".proyecto");
-    const title = card.querySelector("h3").textContent;
+    if (!card) return;
+    const title = card.querySelector("h3")?.textContent.trim() || "proyecto";
     const demo = card.querySelector("[data-demo]");
     const demoURL = safeURL(config.demo, true);
     if (demo && demoURL) {
@@ -89,11 +162,12 @@
     const status = node("p", "galeria-estado");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
+    status.setAttribute("aria-atomic", "true");
     const arrows = node("div", "galeria-flechas");
-    const previous = node("button", "", "←");
+    const previous = node("button", "", "Anterior");
     previous.type = "button";
     previous.setAttribute("aria-label", `Vista anterior de ${title}`);
-    const next = node("button", "", "→");
+    const next = node("button", "", "Siguiente");
     next.type = "button";
     next.setAttribute("aria-label", `Vista siguiente de ${title}`);
     arrows.append(previous, next);
@@ -102,11 +176,12 @@
     selector.setAttribute("role", "group");
     selector.setAttribute("aria-label", `Elegir vista de ${title}`);
     let active = 0;
+    let renderRequest = 0;
     const selectors = media.map((item, index) => {
-      const label = item.type === "image" ? "Foto" : "Video";
-      const button = node("button", "", `${label} ${index + 1}`);
+      const label = item.label || `${item.type === "image" ? "Captura" : "Video"} ${index + 1}`;
+      const button = node("button", "", label);
       button.type = "button";
-      button.setAttribute("aria-label", `${label} ${index + 1} de ${title}`);
+      button.setAttribute("aria-label", `${label} de ${title}`);
       button.addEventListener("click", () => show(index));
       selector.append(button);
       return button;
@@ -116,58 +191,69 @@
     gallery.append(stage, bar, selector);
 
     function show(index) {
-      // Detiene el video anterior antes de cambiar de vista.
+      const request = ++renderRequest;
+      // Libera el video anterior y detiene su descarga al cambiar de vista.
       const previousVideo = stage.querySelector("video");
-      if (previousVideo) previousVideo.pause();
+      if (previousVideo) {
+        previousVideo.pause();
+        previousVideo.removeAttribute("src");
+        previousVideo.load();
+      }
       active = (index + media.length) % media.length;
       const item = media[active];
-      const currentIndex = active;
-      const alt = typeof item.alt === "string" && item.alt.trim() ? item.alt : `Captura ${active + 1} del proyecto ${title}`;
+      const label = item.label || `${item.type === "image" ? "Captura" : "Video"} ${active + 1}`;
+      const alt = item.alt || `Captura ${active + 1} del proyecto ${title}`;
       stage.replaceChildren();
-      status.textContent = `${item.type === "image" ? "Foto" : "Video"} ${active + 1} de ${media.length}`;
+      status.textContent = `${label} · ${active + 1} de ${media.length}`;
       selectors.forEach((button, i) => button.setAttribute("aria-pressed", String(i === active)));
+      let hasFailed = false;
 
       function failed() {
-        if (active !== currentIndex) return;
+        if (request !== renderRequest || hasFailed) return;
+        hasFailed = true;
         const error = node("div", "galeria-error");
-        error.append(node("p", "", "Esta vista no está disponible."));
-        const link = node("a", "", "Abrir archivo");
-        link.href = item.original;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        error.append(link);
+        error.append(
+          node("p", "", "Esta vista no está disponible. Puedes abrir el archivo original o elegir otra vista."),
+          fileLink(item.original),
+        );
         stage.replaceChildren(error);
+        status.textContent = `${label} · No disponible · ${active + 1} de ${media.length}`;
       }
 
       if (item.type === "image") {
-        const button = node("button", "galeria-ampliar");
-        button.type = "button";
-        button.setAttribute("aria-label", `Ampliar ${alt}`);
+        const control = hasViewer ? node("button", "galeria-ampliar") : fileLink(item.src);
+        control.className = "galeria-ampliar";
+        if (hasViewer) control.type = "button";
+        control.setAttribute("aria-label", `Ampliar: ${alt}`);
         const image = node("img");
         image.alt = alt;
+        image.loading = "lazy";
         image.decoding = "async";
         image.addEventListener("error", failed, { once: true });
         image.src = item.src;
-        button.append(image, node("span", "", "Ampliar ↗"));
-        button.addEventListener("click", () => openImage(item.src, alt, `${title} · Foto ${active + 1} de ${media.length}`));
-        stage.append(button);
+        control.replaceChildren(image, node("span", "", "Ampliar imagen"));
+        if (hasViewer) control.addEventListener("click", () => openImage(item.src, alt, `${title} · ${label}`, control));
+        stage.append(control);
       } else if (item.type === "video") {
         const video = node("video");
         video.controls = true;
         video.playsInline = true;
-        video.preload = "metadata";
-        video.setAttribute("aria-label", `Demostración en video de ${title}`);
-        video.append(document.createTextNode("Tu navegador no puede reproducir este video."));
+        video.preload = "none";
+        video.setAttribute("aria-label", item.alt || `${label} de ${title}`);
+        if (item.poster) video.poster = item.poster;
+        video.append(document.createTextNode("Tu navegador no puede reproducir este video. "), fileLink(item.original));
         video.addEventListener("error", failed, { once: true });
         video.src = item.src;
         stage.append(video);
       } else {
         const iframe = node("iframe");
-        iframe.src = item.src;
-        iframe.title = `Video de ${title}`;
+        iframe.title = item.alt || `${label} de ${title}`;
+        iframe.loading = "lazy";
         iframe.allow = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.addEventListener("error", failed, { once: true });
+        iframe.src = item.src;
         stage.append(iframe);
       }
     }

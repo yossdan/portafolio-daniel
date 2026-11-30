@@ -3,119 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Daniel Iuit. Proyectos personales y desarrollo de páginas web sencillas para pequeños negocios.">
-  <title>Daniel Iuit · Desarrollo web</title>
-  <!-- Esta línea conecta el HTML con el archivo de estilos. -->
+  <meta name="description" content="Soy Daniel Iuit. Creo páginas web claras, personales y adaptables a celular para pequeños negocios. Conoce mis proyectos y cuéntame tu idea.">
+  <meta name="theme-color" content="#173f35">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Daniel Iuit · Tu idea, en la web">
+  <meta property="og:description" content="Desarrollo web para pequeños negocios. Explora mis proyectos y construyamos tu siguiente paso.">
+  <title>Daniel Iuit · Desarrollo web con intención</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <!-- Edita proyectos.js para añadir fotos, videos y enlaces a tus demos. -->
+  <link rel="stylesheet" href="mds-demo.css">
   <script src="proyectos.js" defer></script>
   <script src="galeria.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="mds-demo.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Ir al contenido</a>
-
   <header class="cabecera contenedor">
-    <a class="marca" href="#inicio" aria-label="Daniel Iuit, inicio">di<span>.</span></a>
+    <a class="identidad" href="#inicio" aria-label="Daniel Iuit, inicio"><span class="marca">di<span>.</span></span><span class="nombre-marca">Daniel Iuit<br><span>Desarrollo web</span></span></a>
     <nav aria-label="Navegación principal">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+      <a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a><a class="nav-contacto" href="#contacto">Hablemos</a>
     </nav>
   </header>
-
   <main id="contenido">
-    <!-- 1. Presentación: cambia estos textos para darles tu propia voz. -->
     <section class="presentacion contenedor" id="inicio" aria-labelledby="titulo">
       <div class="presentacion-texto">
-        <p class="etiqueta"><span class="punto" aria-hidden="true"></span> DANIEL IUIT · DESARROLLO WEB</p>
-        <h1 id="titulo">Una idea.<br>Una página.<br><em>Tu siguiente paso.</em></h1>
-        <p class="introduccion">Creo páginas sencillas para presentar pequeños negocios en internet. Estoy iniciando mi camino como desarrollador web y construyendo mi portafolio con proyectos personales.</p>
-        <div class="acciones">
-          <a class="boton" href="#proyectos">Ver mis proyectos <span aria-hidden="true">↓</span></a>
-          <a class="enlace" href="#contacto">Cuéntame tu idea <span aria-hidden="true">↗</span></a>
+        <p class="etiqueta">Ideas propias. Experiencias digitales.</p>
+        <h1 id="titulo">Tu idea merece<br>su lugar <em>en la web.</em></h1>
+        <p class="introduccion">Soy Daniel Iuit. Creo páginas web claras y cercanas para que pequeños negocios puedan dar su siguiente paso en internet.</p>
+        <div class="acciones"><a class="boton" href="#proyectos">Explorar proyectos</a><a class="enlace" href="#contacto">Cuéntame tu idea</a></div>
+        <p class="hero-nota">Diseño con intención. Desarrollo en constante aprendizaje.</p>
+      </div>
+      <div class="hero-visual">
+        <span class="hero-palabra" aria-hidden="true">crear.</span>
+        <div class="ventana-proyecto">
+          <div class="ventana-barra" aria-hidden="true"><span class="ventana-puntos"><i></i><i></i><i></i></span><span>Flowy · Proyecto personal</span><span class="ventana-signo">＋</span></div>
+          <a href="#proyectos" class="hero-captura" aria-label="Explorar Flowy y mis otros proyectos"><img src="media/flowy-hero.webp" alt="Interfaz de Flowy con perfil de artista y reproductor de música" width="1000" height="565" fetchpriority="high"></a>
+        </div>
+        <div class="hero-pie"><span>De la idea a la pantalla.</span><span class="hero-sello" aria-hidden="true">&lt;/&gt;</span></div>
+      </div>
+    </section>
+    <div class="franja contenedor" aria-label="Enfoque de mi trabajo"><span>Hecho para conectar</span><p>Diseño adaptable</p><span aria-hidden="true">✳</span><p>Contenido claro</p><span aria-hidden="true">✳</span><p>Contacto sencillo</p></div>
+    <section class="seccion contenedor" id="proyectos" aria-labelledby="titulo-proyectos">
+      <div class="encabezado-seccion"><div><p class="etiqueta">Aprender haciendo</p><h2 id="titulo-proyectos">Ideas que toman <em>forma.</em></h2></div><p>Interfaces web y herramientas de escritorio: distintas formas de convertir una idea en algo útil.</p></div>
+      <article class="mds-feature" id="mds" aria-labelledby="mds-project-title">
+        <header class="mds-feature-header">
+          <div>
+            <p class="etiqueta">Proyecto destacado · Aplicación de escritorio</p>
+            <h3 id="mds-project-title">MDS Cotizador<span>.</span></h3>
+            <p class="mds-feature-subtitle">De la propuesta al cobro.<br>Un proceso conectado.</p>
+          </div>
+          <div class="mds-feature-description">
+            <span class="mds-version">Versión 3.1.0</span>
+            <p>Una herramienta para empresas de servicios de montacargas y vehículos. Reúne clientes, equipos, cotizaciones, órdenes de trabajo y seguimiento de cobros en una base local.</p>
+            <ul class="tecnologias" aria-label="Tecnologías de MDS Cotizador"><li>Python</li><li>SQLite</li><li>CustomTkinter</li><li>ReportLab</li></ul>
+          </div>
+        </header>
+        <!-- MDS_DEMO_START -->
+<div class="mds-demo" id="mds-demo">
+  <div class="mds-appbar">
+    <div class="mds-brand"><span class="mds-brand-mark" aria-hidden="true">M</span><span><strong>MDS Cotizador</strong><span class="mds-brand-caption">Control comercial · 3.1</span></span></div>
+    <p class="mds-demo-label">Vista interactiva · Datos de demostración</p>
+  </div>
+  <p class="mds-context">Recorrido ilustrativo del programa de escritorio.</p>
+  <div class="mds-tabs" id="mds-tabs" aria-label="Explorar MDS" hidden>
+    <button class="mds-tab" id="mds-tab-summary" type="button" data-mds-panel="mds-summary">Resumen</button>
+    <button class="mds-tab" id="mds-tab-quote" type="button" data-mds-panel="mds-quote">Cotización</button>
+    <button class="mds-tab" id="mds-tab-workflow" type="button" data-mds-panel="mds-workflow">Flujo de trabajo</button>
+  </div>
+  <div class="mds-content">
+    <section class="mds-panel" id="mds-summary" aria-labelledby="mds-summary-title">
+      <div class="mds-panel-heading"><div><p class="mds-eyebrow">Una operación, distintas etapas</p><h4 id="mds-summary-title">Claridad para dar seguimiento.</h4></div><span class="mds-period">Junio 2026 · Ejemplo</span></div>
+      <dl class="mds-metrics">
+        <div class="mds-metric"><dt>Aceptado del mes</dt><dd>$42,500</dd><dd class="mds-metric-detail">Propuestas autorizadas.</dd></div>
+        <div class="mds-metric"><dt>Realizado del mes</dt><dd>$36,800</dd><dd class="mds-metric-detail">Ventas de servicios terminados.</dd></div>
+        <div class="mds-metric"><dt>Cobrado del mes</dt><dd>$31,900</dd><dd class="mds-metric-detail">Pagos registrados en el período.</dd></div>
+        <div class="mds-metric mds-metric-balance"><dt>Saldo actual</dt><dd>$18,300</dd><dd class="mds-metric-detail">Todos los meses, al consultar.</dd></div>
+      </dl>
+      <p class="mds-note">Importes ficticios en MXN. Aceptado, realizado y cobrado describen etapas distintas: no se suman como ingresos independientes.</p>
+      <figure class="mds-chart-card" aria-labelledby="mds-chart-title" aria-describedby="mds-chart-description">
+        <div class="mds-chart-heading"><div><h5 id="mds-chart-title">Seis meses de actividad</h5><p>Cantidad de registros · Escala de 0 a 15</p></div><div class="mds-legend"><span><i class="mds-swatch mds-swatch-accepted" aria-hidden="true"></i>Cotizaciones aceptadas</span><span><i class="mds-swatch mds-swatch-completed" aria-hidden="true"></i>Órdenes terminadas</span></div></div>
+        <div class="mds-chart" aria-hidden="true">
+          <div class="mds-chart-month"><span class="mds-month-label">Ene</span><div class="mds-bar-pair"><span class="mds-bar mds-bar-accepted" style="--mds-value:40"><span class="mds-bar-label">6</span></span><span class="mds-bar mds-bar-completed" style="--mds-value:26.6667"><span class="mds-bar-label">4</span></span></div></div>
+          <div class="mds-chart-month"><span class="mds-month-label">Feb</span><div class="mds-bar-pair"><span class="mds-bar mds-bar-accepted" style="--mds-value:53.3333"><span class="mds-bar-label">8</span></span><span class="mds-bar mds-bar-completed" style="--mds-value:40"><span class="mds-bar-label">6</span></span></div></div>
+          <div class="mds-chart-month"><span class="mds-month-label">Mar</span><div class="mds-bar-pair"><span class="mds-bar mds-bar-accepted" style="--mds-value:46.6667"><span class="mds-bar-label">7</span></span><span class="mds-bar mds-bar-completed" style="--mds-value:53.3333"><span class="mds-bar-label">8</span></span></div></div>
+          <div class="mds-chart-month"><span class="mds-month-label">Abr</span><div class="mds-bar-pair"><span class="mds-bar mds-bar-accepted" style="--mds-value:73.3333"><span class="mds-bar-label">11</span></span><span class="mds-bar mds-bar-completed" style="--mds-value:53.3333"><span class="mds-bar-label">8</span></span></div></div>
+          <div class="mds-chart-month"><span class="mds-month-label">May</span><div class="mds-bar-pair"><span class="mds-bar mds-bar-accepted" style="--mds-value:66.6667"><span class="mds-bar-label">10</span></span><span class="mds-bar mds-bar-completed" style="--mds-value:73.3333"><span class="mds-bar-label">11</span></span></div></div>
+          <div class="mds-chart-month"><span class="mds-month-label">Jun</span><div class="mds-bar-pair"><span class="mds-bar mds-bar-accepted" style="--mds-value:93.3333"><span class="mds-bar-label">14</span></span><span class="mds-bar mds-bar-completed" style="--mds-value:80"><span class="mds-bar-label">12</span></span></div></div>
+        </div>
+        <figcaption id="mds-chart-description">Enero–junio de 2026. Cada serie usa su propia fecha: aceptación o terminación. No representa una tasa de cierre de las mismas propuestas.</figcaption>
+        <details class="mds-data-details"><summary>Ver datos en tabla</summary><div class="mds-table-scroll" role="region" aria-label="Actividad mensual de demostración" tabindex="0"><table class="mds-table"><caption>Registros ficticios, enero–junio de 2026</caption><thead><tr><th scope="col">Mes</th><th scope="col">Cotizaciones aceptadas</th><th scope="col">Órdenes terminadas</th></tr></thead><tbody><tr><th scope="row">Enero</th><td>6</td><td>4</td></tr><tr><th scope="row">Febrero</th><td>8</td><td>6</td></tr><tr><th scope="row">Marzo</th><td>7</td><td>8</td></tr><tr><th scope="row">Abril</th><td>11</td><td>8</td></tr><tr><th scope="row">Mayo</th><td>10</td><td>11</td></tr><tr><th scope="row">Junio</th><td>14</td><td>12</td></tr></tbody></table></div></details>
+      </figure>
+      <p class="mds-balance-note"><strong>El saldo es actual.</strong> Incluye todas las ventas vigentes menos sus pagos vigentes; no es el saldo histórico al cierre de junio.</p>
+    </section>
+    <section class="mds-panel" id="mds-quote" aria-labelledby="mds-quote-title">
+      <div class="mds-panel-heading"><div><p class="mds-eyebrow">De los conceptos al total</p><h4 id="mds-quote-title">Una propuesta fácil de revisar.</h4></div><span class="mds-period">Ejemplo en MXN</span></div>
+      <div class="mds-quote-layout">
+        <div class="mds-quote-controls">
+          <p>Un cliente, un equipo y un alcance claro. Este ejemplo permite explorar hasta tres servicios de mantenimiento.</p>
+          <div class="mds-service-control" id="mds-service-control" hidden><label for="mds-service-count">Servicios incluidos</label><div class="mds-service-select"><select id="mds-service-count" name="mds-service-count"><option value="1">1 · Mantenimiento</option><option value="2">2 · Mantenimiento + hidráulico</option><option value="3" selected>3 · Todos los servicios</option></select></div><p>Elige cuántos conceptos incluir para explorar el total.</p></div>
+          <p class="mds-quote-hint">Precios y tasa de IVA ilustrativos. No constituye una cotización emitida.</p>
+        </div>
+        <div class="mds-quote-sheet">
+          <div class="mds-document-heading"><div><span class="mds-document-label">Propuesta de servicio</span><strong>DEMO-001</strong></div><span class="mds-status">Ejemplo</span></div>
+          <dl class="mds-client"><div><dt>Cliente</dt><dd>Empresa de ejemplo · DEMO</dd></div><div><dt>Equipo</dt><dd>Montacargas de demostración</dd></div></dl>
+          <div class="mds-table-scroll" role="region" aria-label="Conceptos de la cotización de ejemplo" tabindex="0"><table class="mds-table mds-concept-table"><caption>Conceptos incluidos</caption><thead><tr><th scope="col">Concepto</th><th scope="col">Cant.</th><th scope="col">Importe</th></tr></thead><tbody><tr data-mds-service="1"><th scope="row">Mantenimiento preventivo</th><td>1</td><td>$2,450.00</td></tr><tr data-mds-service="2"><th scope="row">Revisión del sistema hidráulico</th><td>1</td><td>$1,250.00</td></tr><tr data-mds-service="3"><th scope="row">Diagnóstico eléctrico</th><td>1</td><td>$850.00</td></tr></tbody></table></div>
+          <dl class="mds-totals"><div><dt>Subtotal</dt><dd id="mds-subtotal">$4,550.00</dd></div><div><dt>IVA · 16% de ejemplo</dt><dd id="mds-tax">$728.00</dd></div><div class="mds-total"><dt>Total MXN</dt><dd id="mds-total">$5,278.00</dd></div></dl>
+          <p class="mds-sr-only" id="mds-quote-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="mds-document-footnote">Folio de demostración. Los documentos del programa reciben su folio al emitir.</p>
         </div>
       </div>
-      <!-- Elemento decorativo: no es la captura de un trabajo realizado. -->
-      <div class="ilustracion" aria-hidden="true">
-        <div class="orbita orbita-uno"></div>
-        <div class="orbita orbita-dos"></div>
-        <div class="figura">di<span>.</span></div>
-        <span class="nota nota-superior">DE LA IDEA</span>
-        <span class="nota nota-inferior">A LA PANTALLA ↗</span>
-      </div>
     </section>
-
-    <!-- 2. Proyectos: los botones llevan al código real en GitHub. -->
-    <section class="seccion contenedor" id="proyectos" aria-labelledby="titulo-proyectos">
-      <div class="encabezado-seccion">
-        <div><p class="etiqueta">01 / EXPLORAR Y CONSTRUIR</p><h2 id="titulo-proyectos">Proyectos personales<span>.</span></h2></div>
-        <p>Una selección de lo que estoy creando y aprendiendo.</p>
+    <section class="mds-panel" id="mds-workflow" aria-labelledby="mds-workflow-title">
+      <div class="mds-panel-heading"><div><p class="mds-eyebrow">La trazabilidad de un servicio</p><h4 id="mds-workflow-title">Cada etapa conserva su significado.</h4></div></div>
+      <div class="mds-flow-controls" id="mds-flow-controls" role="group" aria-label="Consultar una etapa del ejemplo" hidden>
+        <button class="mds-flow-button" type="button" data-mds-stage="mds-stage-proposal" aria-controls="mds-stage-proposal"><span aria-hidden="true">01</span>Propuesta</button><button class="mds-flow-button" type="button" data-mds-stage="mds-stage-order" aria-controls="mds-stage-order"><span aria-hidden="true">02</span>Orden</button><button class="mds-flow-button" type="button" data-mds-stage="mds-stage-sale" aria-controls="mds-stage-sale"><span aria-hidden="true">03</span>Venta</button><button class="mds-flow-button" type="button" data-mds-stage="mds-stage-payment" aria-controls="mds-stage-payment"><span aria-hidden="true">04</span>Cobro</button>
       </div>
+      <div class="mds-stage" id="mds-stage-proposal" data-mds-announcement="Propuesta aceptada: la autorización todavía no es un cobro."><div class="mds-stage-copy"><span class="mds-stage-index">01 · Propuesta</span><h5>Primero, un acuerdo claro.</h5><p>El cliente autoriza la propuesta. La aceptación permite crear su orden de trabajo y conserva el vínculo con el alcance acordado.</p></div><dl class="mds-stage-facts"><div><dt>Estado del ejemplo</dt><dd><span class="mds-status mds-status-green">Aceptada</span></dd></div><div><dt>Monto aceptado</dt><dd data-mds-amount="total">$5,278.00</dd></div><div><dt>Qué representa</dt><dd>Un acuerdo autorizado; todavía no es un cobro.</dd></div></dl></div>
+      <div class="mds-stage" id="mds-stage-order" data-mds-announcement="Orden en proceso: el trabajo se planifica y después se termina."><div class="mds-stage-copy"><span class="mds-stage-index">02 · Orden</span><h5>Del acuerdo a la ejecución.</h5><p>La orden reúne responsable, fecha compromiso y notas del servicio. Su recorrido es Pendiente → En proceso → Terminada.</p></div><dl class="mds-stage-facts"><div><dt>Estado del ejemplo</dt><dd><span class="mds-status">En proceso</span></dd></div><div><dt>Relación con la propuesta</dt><dd>Una orden vinculada a DEMO-001.</dd></div><div><dt>Siguiente etapa</dt><dd>Al terminar el servicio se crea una sola venta.</dd></div></dl></div>
+      <div class="mds-stage" id="mds-stage-sale" data-mds-announcement="Venta pendiente: el servicio está terminado y aún no tiene pagos."><div class="mds-stage-copy"><span class="mds-stage-index">03 · Venta</span><h5>Trabajo terminado, venta registrada.</h5><p>Terminar la orden genera una venta pendiente de cobro. El servicio realizado y el dinero recibido se registran por separado.</p></div><dl class="mds-stage-facts"><div><dt>Estado del ejemplo</dt><dd><span class="mds-status mds-status-pending">Pendiente de cobro</span></dd></div><div><dt>Servicio realizado</dt><dd data-mds-amount="total">$5,278.00</dd></div><div><dt>Cobrado en esta etapa</dt><dd>$0.00</dd></div></dl></div>
+      <div class="mds-stage" id="mds-stage-payment" data-mds-announcement="Cobro parcial ilustrativo: un pago registrado reduce el saldo de la venta."><div class="mds-stage-copy"><span class="mds-stage-index">04 · Cobro</span><h5>El pago reduce el saldo.</h5><p>Este caso ilustra un pago recibido y registrado de $2,000.00. La venta queda parcial hasta registrar el importe restante.</p></div><dl class="mds-stage-facts"><div><dt>Estado del ejemplo</dt><dd><span class="mds-status">Parcial</span></dd></div><div><dt>Pago ilustrativo registrado</dt><dd>$2,000.00</dd></div><div><dt>Saldo de esta venta</dt><dd data-mds-amount="balance">$3,278.00</dd></div></dl></div>
+      <p class="mds-sr-only" id="mds-flow-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p class="mds-note">Los botones muestran etapas del ejemplo. Este recorrido no guarda registros ni realiza cobros.</p>
+    </section>
+  </div>
+  <div class="mds-demo-footer"><span>Diseñado para seguir cada acuerdo hasta su cobro.</span><span>Datos ficticios · Sin conexión al programa</span></div>
+</div>
+        <!-- MDS_DEMO_END -->
+        <div class="mds-project-details">
+          <div><h4>Documentos con historial</h4><p>Propuestas en PDF con folios, versiones y los datos originales de cada emisión.</p></div>
+          <div><h4>Seguimiento de principio a fin</h4><p>De una propuesta aceptada a una orden terminada, su venta y los pagos registrados.</p></div>
+          <div><h4>Información bajo control</h4><p>Reportes, alertas y respaldos para consultar la operación desde el equipo del negocio.</p></div>
+        </div>
+        <div class="mds-feature-footer"><p>Explora las tres vistas para conocer cómo está organizado el programa.</p><a class="enlace" href="mailto:danielasphalt8@gmail.com?subject=Quiero%20conocer%20MDS%20Cotizador">Hablemos de MDS</a></div>
+      </article>
       <div class="proyectos">
-        <article class="proyecto" data-proyecto="flowy">
-          <div class="proyecto-meta"><span>01 / FRONTEND</span><span class="insignia">Personal</span></div>
-          <div class="galeria" data-galeria="flowy" role="region" aria-label="Galería de Flowy">
-            <div class="galeria-vacia"><span class="galeria-monograma" aria-hidden="true">F.</span><p>Flowy</p><span>Vista previa próximamente</span></div>
-          </div>
-          <h3>Flowy</h3>
-          <p>Proyecto de interfaz para una aplicación de streaming. El código está disponible en mi GitHub.</p>
-          <ul class="tecnologias" aria-label="Tecnologías de Flowy"><li>TypeScript</li><li>Next.js</li></ul>
-          <div class="enlaces-proyecto">
-            <a class="enlace-proyecto enlace-demo" data-demo="flowy" hidden>Ver proyecto <span aria-hidden="true">↗</span></a>
-            <a class="enlace-proyecto" href="https://github.com/yossdan/Flowy">Ver código de Flowy <span aria-hidden="true">↗</span></a>
-          </div>
+        <article class="proyecto proyecto-flowy" data-proyecto="flowy">
+          <div class="proyecto-meta"><span>Interfaz de streaming</span><span class="insignia">Proyecto personal</span></div>
+          <div class="galeria" data-galeria="flowy" role="region" aria-label="Galería de Flowy"><div class="galeria-escena"><img src="media/flowy.webp" width="1400" height="791" loading="lazy" alt="Flowy: perfil de artista y reproductor de música"></div></div>
+          <div class="proyecto-descripcion"><div class="proyecto-titulo"><h3>Flowy<span>.</span></h3><ul class="tecnologias" aria-label="Tecnologías de Flowy"><li>TypeScript</li><li>Next.js</li></ul></div><p>Una exploración de la experiencia de escuchar música: perfiles de artistas, catálogo y una interfaz de reproducción en un mismo espacio.</p><div class="enlaces-proyecto"><a class="enlace-proyecto" href="https://github.com/yossdan/Flowy" target="_blank" rel="noopener noreferrer">Ver código de Flowy<span class="icono-codigo" aria-hidden="true">&lt;/&gt;</span><span class="sr-only"> (abre una nueva pestaña)</span></a><a class="enlace-proyecto enlace-demo" data-demo="flowy" hidden>Visitar demo de Flowy<span class="sr-only"> (abre una nueva pestaña)</span></a></div></div>
         </article>
         <article class="proyecto proyecto-clima" data-proyecto="clima">
-          <div class="proyecto-meta"><span>02 / JAVASCRIPT</span><span class="insignia">Personal</span></div>
-          <div class="galeria" data-galeria="clima" role="region" aria-label="Galería de Clima">
-            <div class="galeria-vacia"><span class="galeria-monograma" aria-hidden="true">C.</span><p>Clima</p><span>Vista previa próximamente</span></div>
-          </div>
-          <h3>Clima</h3>
-          <p>Proyecto personal en JavaScript. Un espacio para practicar y seguir desarrollando mis habilidades.</p>
-          <ul class="tecnologias" aria-label="Tecnologías de Clima"><li>JavaScript</li></ul>
-          <div class="enlaces-proyecto">
-            <a class="enlace-proyecto enlace-demo" data-demo="clima" hidden>Ver proyecto <span aria-hidden="true">↗</span></a>
-            <a class="enlace-proyecto" href="https://github.com/yossdan/Clima">Ver código de Clima <span aria-hidden="true">↗</span></a>
-          </div>
+          <div class="proyecto-meta"><span>Consulta del tiempo</span><span class="insignia">Proyecto personal</span></div>
+          <div class="galeria" data-galeria="clima" role="region" aria-label="Galería de Clima"><div class="galeria-escena"><img src="media/1.JPG" width="1280" height="619" loading="lazy" alt="Clima: consulta por ciudad, temperatura y pronóstico de los próximos días"></div></div>
+          <div class="proyecto-descripcion"><div class="proyecto-titulo"><h3>Clima<span>.</span></h3><ul class="tecnologias" aria-label="Tecnologías de Clima"><li>JavaScript</li><li>API</li></ul></div><p>El tiempo de una ciudad, de un vistazo. Una interfaz para consultar temperatura, pronóstico, humedad y viento con datos de OpenWeather.</p><div class="enlaces-proyecto"><a class="enlace-proyecto" href="https://github.com/yossdan/Clima" target="_blank" rel="noopener noreferrer">Ver código de Clima<span class="icono-codigo" aria-hidden="true">&lt;/&gt;</span><span class="sr-only"> (abre una nueva pestaña)</span></a><a class="enlace-proyecto enlace-demo" data-demo="clima" hidden>Visitar demo de Clima<span class="sr-only"> (abre una nueva pestaña)</span></a></div></div>
         </article>
       </div>
+      <a class="todos-proyectos" href="https://github.com/yossdan" target="_blank" rel="noopener noreferrer">Más de lo que construyo, en GitHub <span class="sr-only">(abre una nueva pestaña)</span><span aria-hidden="true">&lt;/&gt;</span></a>
     </section>
-
-    <!-- 3. Servicio que puedes ofrecer sin prometer sistemas complejos. -->
-    <section class="seccion contenedor" id="servicios" aria-labelledby="titulo-servicios">
-      <div class="encabezado-seccion">
-        <div><p class="etiqueta">02 / LO QUE PODEMOS CREAR</p><h2 id="titulo-servicios">Lo esencial para tu negocio<span>.</span></h2></div>
-      </div>
+    <section class="servicios-fondo" id="servicios" aria-labelledby="titulo-servicios"><div class="seccion contenedor">
+      <div class="encabezado-seccion"><div><p class="etiqueta">Una web a tu medida</p><h2 id="titulo-servicios">Lo esencial.<br><em>Bien pensado.</em></h2></div><p>Tu negocio tiene algo que contar. Hagamos que sea fácil descubrirlo y ponerse en contacto contigo.</p></div>
       <div class="servicios">
-        <article><span class="numero">01</span><h3>Una presentación clara</h3><p>Una página adaptable a celular con tu historia, servicios, menú o catálogo informativo.</p></article>
-        <article><span class="numero">02</span><h3>Todo en un lugar</h3><p>Fotografías autorizadas, horarios, ubicación y la información que tus visitantes necesitan.</p></article>
-        <article><span class="numero">03</span><h3>Contacto directo</h3><p>Enlaces para solicitar información, citas o cotizaciones, con confirmación manual de tu negocio.</p></article>
-      </div>
-      <p class="aclaracion">Antes de iniciar, acordamos alcance, precio, plazo, dominio y alojamiento.</p>
+        <article><div class="servicio-icono" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M9 8.5h1M13 8.5h1M9 17h8M9 22h13"/></svg></div><h3>Una buena primera impresión</h3><p>Una página para presentar tu historia, servicios, menú o catálogo informativo, que se vea bien en computadora y celular.</p></article>
+        <article><div class="servicio-icono" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M10 10h12M10 16h12M10 22h7"/></svg></div><h3>Tu información, en su lugar</h3><p>Fotografías, horarios y ubicación organizados para que tus visitantes encuentren lo que necesitan sin dar vueltas.</p></article>
+        <article><div class="servicio-icono" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M27 15a11 11 0 0 1-11 11H5l2-6A11 11 0 1 1 27 15Z"/><path d="M10 13h12M10 18h8"/></svg></div><h3>Una conversación más cerca</h3><p>Enlaces de contacto para recibir consultas, solicitudes de citas o cotizaciones que tú confirmas directamente.</p></article>
+      </div><p class="aclaracion">Cada proyecto empieza con una conversación: acordamos alcance, precio, plazo, dominio y alojamiento.</p>
+    </div></section>
+    <section class="sobre-mi seccion contenedor" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+      <div class="sobre-visual" aria-hidden="true"><span class="sobre-monograma">di<span>.</span></span><span class="sobre-firma">Curiosidad en cada línea.</span></div>
+      <div class="sobre-texto"><p class="etiqueta">Un poco sobre mí</p><h2 id="titulo-sobre-mi">Construyo, aprendo<br>y vuelvo a <em>crear.</em></h2><p>Soy Daniel Yosef Iuit Can. Estoy construyendo mi camino como desarrollador a través de proyectos web, aplicaciones de escritorio y mucha práctica.</p><p>Me interesa convertir ideas en páginas sencillas de entender y agradables de usar. Este portafolio reúne lo que voy creando y aprendiendo en el proceso.</p><a class="enlace" href="https://github.com/yossdan" target="_blank" rel="noopener noreferrer">Conoce mi trabajo en GitHub<span class="sr-only"> (abre una nueva pestaña)</span></a></div>
     </section>
-
-    <!-- 4. Contacto: el botón abre el programa de correo del visitante. -->
-    <section class="contacto contenedor" id="contacto" aria-labelledby="titulo-contacto">
-      <p class="etiqueta">03 / EMPECEMOS UNA CONVERSACIÓN</p>
-      <h2 id="titulo-contacto">¿Qué te gustaría<br><em>llevar a la web?</em></h2>
-      <p>Cuéntame de tu negocio y revisamos qué puede incluir tu página.</p>
-      <a class="boton boton-claro" href="mailto:danielasphalt8@gmail.com?subject=Consulta%20sobre%20una%20p%C3%A1gina%20web">Escríbeme <span aria-hidden="true">↗</span></a>
-      <a class="correo" href="mailto:danielasphalt8@gmail.com">danielasphalt8@gmail.com</a>
-    </section>
+    <section class="contacto contenedor" id="contacto" aria-labelledby="titulo-contacto"><div class="contacto-texto"><p class="etiqueta">El siguiente paso empieza aquí</p><h2 id="titulo-contacto">Hagamos espacio<br>para <em>tu idea.</em></h2><p>Cuéntame de tu negocio y de lo que te gustaría crear. Revisamos juntos qué puede incluir tu página.</p><a class="boton boton-claro" href="mailto:danielasphalt8@gmail.com?subject=Una%20idea%20para%20mi%20p%C3%A1gina%20web">Hablemos de tu proyecto</a><div class="contacto-correo"><a class="correo" href="mailto:danielasphalt8@gmail.com">danielasphalt8@gmail.com</a><button type="button" id="copiar-correo" hidden aria-label="Copiar correo electrónico">Copiar correo</button></div><p class="copia-estado" id="copia-estado" role="status" aria-live="polite"></p></div><span class="contacto-decoracion" aria-hidden="true">hola<span>.</span></span></section>
   </main>
-
-  <footer class="pie contenedor">
-    <p>Daniel Yosef Iuit Can</p>
-    <a href="https://github.com/yossdan">Mi GitHub <span aria-hidden="true">↗</span></a>
-  </footer>
-
-  <!-- Se abre al hacer clic en una captura. Escape o Cerrar la cierran. -->
-  <dialog class="visor" id="visor-imagen" aria-labelledby="visor-titulo">
-    <div class="visor-cabecera">
-      <p id="visor-titulo">Vista del proyecto</p>
-      <button class="visor-cerrar" type="button" aria-label="Cerrar imagen ampliada">Cerrar <span aria-hidden="true">×</span></button>
-    </div>
-    <img id="visor-foto" alt="">
-  </dialog>
+  <footer class="pie contenedor"><a href="#inicio" class="marca" aria-label="Volver al inicio">di<span>.</span></a><p>Daniel Yosef Iuit Can<span>Hecho con curiosidad y muchas ganas de crear.</span></p><a href="https://github.com/yossdan" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre una nueva pestaña)</span></a></footer>
+  <dialog class="visor" id="visor-imagen" aria-labelledby="visor-titulo"><div class="visor-cabecera"><p id="visor-titulo">Vista del proyecto</p><button class="visor-cerrar" type="button">Cerrar <span aria-hidden="true">×</span></button></div><img id="visor-foto" alt=""></dialog>
 </body>
 </html>
