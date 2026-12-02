@@ -123,7 +123,9 @@
       .to(cursor,{scale:1,opacity:0,duration:.25,ease:'power2.out'},1.15)
       .set(flood,{opacity:1},1.12)
       .to(flood,{scale:1,duration:.9,ease:'power3.inOut'},1.12)
-      .to(mark,{color:'#173f35',x:destination.x+destination.width/2-source.x-source.width/2,y:destination.y+destination.height/2-source.y-source.height/2,scale:destination.height/source.height,duration:.8,ease:'power3.inOut'},1.25)
+      .to(mark,{color:'#173f35',duration:.12,ease:'power2.out'},1.25)
+      .to(mark.querySelector('span'),{color:'#6c8b46',duration:.12,ease:'power2.out'},1.25)
+      .to(mark,{x:destination.x+destination.width/2-source.x-source.width/2,y:destination.y+destination.height/2-source.y-source.height/2,scale:destination.height/source.height,duration:.8,ease:'power3.inOut'},1.25)
       .to(opening,{opacity:0,duration:.25,ease:'power2.out'},1.95);
   }
   launch();
