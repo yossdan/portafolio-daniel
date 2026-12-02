@@ -8,11 +8,12 @@
   --mds-line: #dee5ee;
   --mds-bg: #f1f4f9;
   width: 100%;
-  max-width: 1100px;
+  max-width: none;
   min-width: 0;
   margin-inline: auto;
   border: 1px solid var(--mds-line);
-  border-radius: 20px;
+  border-radius: 16px;
+  box-shadow: var(--sombra);
   background: #fff;
   color: var(--mds-ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -32,7 +33,7 @@
 .mds-demo button, .mds-demo select { font: inherit; letter-spacing: normal; }
 .mds-demo button { cursor: pointer; font-size: 14px; font-weight: 650; text-transform: none; box-shadow: none; }
 .mds-demo :is(button, select, summary, [tabindex="0"]):focus-visible { outline: 3px solid var(--mds-blue); outline-offset: 4px; }
-.mds-appbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: 24px 30px; border-radius: 19px 19px 0 0; background: var(--mds-navy); color: #fff; }
+.mds-appbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: 24px 30px; border-radius: 15px 15px 0 0; background: var(--mds-navy); color: #fff; }
 .mds-brand { min-width: 0; display: flex; gap: 12px; align-items: center; }
 .mds-brand-mark { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #6c89aa; border-radius: 12px; color: #fff; font-size: 25px; font-weight: 750; }
 .mds-brand > span:last-child { min-width: 0; }
@@ -57,7 +58,7 @@
 .mds-metric dd { margin: 10px 0 5px; color: var(--mds-navy); font-size: clamp(25px, 3vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .mds-metric dd:not(.mds-metric-detail) { white-space: nowrap; }
 .mds-metric .mds-metric-detail { margin: 0; color: var(--mds-muted); font-size: 16px; font-weight: 400; line-height: 1.55; letter-spacing: normal; }
-.mds-metric-balance { border-top: 3px solid var(--mds-blue); padding-top: 18px; }
+.mds-metric-balance { background: #edf3fb; }
 .mds-note { margin-top: 18px !important; color: var(--mds-muted); }
 .mds-chart-card { margin-top: 28px !important; padding: 24px; border: 1px solid var(--mds-line); border-radius: 14px; background: #fff; }
 .mds-chart-heading { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 18px; }
@@ -96,7 +97,7 @@
 .mds-service-control select { appearance: none; -webkit-appearance: none; width: 100%; max-width: 100%; min-width: 0; min-height: 48px; padding: 10px 34px 10px 12px; border: 1px solid #8b9eb2; border-radius: 7px; background: #fff; color: var(--mds-ink); font-size: 16px; }
 .mds-service-control p { margin-top: 10px; color: var(--mds-muted); }
 .mds-quote-hint { margin-top: 24px !important; padding-top: 18px; border-top: 1px solid var(--mds-line); }
-.mds-quote-sheet { min-width: 0; padding: 24px; border: 1px solid var(--mds-line); border-top: 5px solid var(--mds-blue); border-radius: 10px; background: #fff; }
+.mds-quote-sheet { min-width: 0; padding: 24px; border: 1px solid var(--mds-line); border-radius: 10px; background: #fff; }
 .mds-document-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: start; }
 .mds-document-label { display: block; color: var(--mds-muted); }
 .mds-document-heading strong { display: block; margin-top: 4px; color: var(--mds-navy); font-size: 24px; letter-spacing: -.02em; }
@@ -131,7 +132,7 @@
 .mds-stage-facts dt { color: var(--mds-muted); }
 .mds-stage-facts dd { margin-top: 4px; color: var(--mds-navy); font-weight: 600; font-variant-numeric: tabular-nums; }
 .mds-stage-facts dd[data-mds-amount] { font-size: 26px; line-height: 1.2; letter-spacing: -.025em; }
-.mds-demo-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 18px 30px; border-top: 1px solid var(--mds-line); border-radius: 0 0 19px 19px; color: var(--mds-muted); background: #fff; }
+.mds-demo-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 18px 30px; border-top: 1px solid var(--mds-line); border-radius: 0 0 15px 15px; color: var(--mds-muted); background: #fff; }
 .mds-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 @media (max-width: 850px) {
   .mds-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -147,7 +148,6 @@
   .mds-content { padding: 24px 16px; }
   .mds-panel-heading { margin-bottom: 20px; }
   .mds-metric { padding: 16px; }
-  .mds-metric-balance { padding-top: 14px; }
   .mds-metric dd:not(.mds-metric-detail) { font-size: 24px; }
   .mds-chart-card { padding: 20px 16px; }
   .mds-chart { grid-template-columns: 1fr; gap: 18px; padding: 0; margin: 26px 0 22px; }
@@ -170,4 +170,11 @@
   .mds-flow-controls { grid-template-columns: 1fr; }
   .mds-totals > div { gap: 10px; }
   .mds-total dd { font-size: 22px; }
+}
+
+.mds-demo button { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, scale 160ms ease; }
+.mds-demo button:active { scale: .97; }
+@media (prefers-reduced-motion: reduce) {
+  .mds-demo button { transition: none; }
+  .mds-demo button:active { scale: 1; }
 }

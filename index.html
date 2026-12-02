@@ -3,63 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Soy Daniel Iuit. Creo páginas web claras, personales y adaptables a celular para pequeños negocios. Conoce mis proyectos y cuéntame tu idea.">
+  <meta name="description" content="Soy Daniel Iuit. Este es mi portafolio de proyectos web y de escritorio: MDS Cotizador, Flowy y Clima.">
   <meta name="theme-color" content="#173f35">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Daniel Iuit · Tu idea, en la web">
-  <meta property="og:description" content="Desarrollo web para pequeños negocios. Explora mis proyectos y construyamos tu siguiente paso.">
-  <title>Daniel Iuit · Desarrollo web con intención</title>
+  <meta property="og:title" content="Daniel Iuit · Proyectos web y de escritorio">
+  <meta property="og:description" content="Mis proyectos, cómo funcionan y lo que voy aprendiendo al construirlos.">
+  <title>Daniel Iuit · Mi portafolio</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="media/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mds-demo.css">
   <script src="proyectos.js" defer></script>
   <script src="galeria.js" defer></script>
   <script src="main.js" defer></script>
   <script src="mds-demo.js" defer></script>
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Ir al contenido</a>
   <header class="cabecera contenedor">
-    <a class="identidad" href="#inicio" aria-label="Daniel Iuit, inicio"><span class="marca">di<span>.</span></span><span class="nombre-marca">Daniel Iuit<br><span>Desarrollo web</span></span></a>
+    <a class="identidad" href="#inicio" aria-label="Daniel Iuit, inicio"><span class="marca">di<span>.</span></span><span class="nombre-marca">Daniel Iuit</span></a>
     <nav aria-label="Navegación principal">
-      <a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a><a class="nav-contacto" href="#contacto">Hablemos</a>
+      <a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a><a class="nav-contacto" href="#contacto">Contacto</a>
     </nav>
   </header>
   <main id="contenido">
     <section class="presentacion contenedor" id="inicio" aria-labelledby="titulo">
       <div class="presentacion-texto">
-        <p class="etiqueta">Ideas propias. Experiencias digitales.</p>
-        <h1 id="titulo">Tu idea merece<br>su lugar <em>en la web.</em></h1>
-        <p class="introduccion">Soy Daniel Iuit. Creo páginas web claras y cercanas para que pequeños negocios puedan dar su siguiente paso en internet.</p>
-        <div class="acciones"><a class="boton" href="#proyectos">Explorar proyectos</a><a class="enlace" href="#contacto">Cuéntame tu idea</a></div>
-        <p class="hero-nota">Diseño con intención. Desarrollo en constante aprendizaje.</p>
+        <h1 id="titulo">Daniel Iuit<span>.</span></h1>
+        <p class="hero-rol">Desarrollo web<br>y de escritorio.</p>
+        <p class="introduccion">Me gusta aprender construyendo. Aquí reúno mis proyectos: una herramienta para cotizar servicios, una interfaz musical y una página del clima.</p>
+        <div class="acciones"><a class="boton" href="#proyectos">Ver mis proyectos<svg class="icono" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a><a class="enlace" href="#contacto">Escríbeme</a></div>
       </div>
-      <div class="hero-visual">
-        <span class="hero-palabra" aria-hidden="true">crear.</span>
-        <div class="ventana-proyecto">
-          <div class="ventana-barra" aria-hidden="true"><span class="ventana-puntos"><i></i><i></i><i></i></span><span>Flowy · Proyecto personal</span><span class="ventana-signo">＋</span></div>
-          <a href="#proyectos" class="hero-captura" aria-label="Explorar Flowy y mis otros proyectos"><img src="media/flowy-hero.webp" alt="Interfaz de Flowy con perfil de artista y reproductor de música" width="1000" height="565" fetchpriority="high"></a>
-        </div>
-        <div class="hero-pie"><span>De la idea a la pantalla.</span><span class="hero-sello" aria-hidden="true">&lt;/&gt;</span></div>
-      </div>
+      <figure class="hero-visual">
+        <a href="#flowy" class="hero-captura" aria-label="Ver el proyecto Flowy"><img src="media/flowy-hero.webp" alt="Flowy: perfil de artista con catálogo de canciones y reproductor" width="1000" height="565" fetchpriority="high"></a>
+        <figcaption><span><strong>Flowy</strong>Interfaz musical · Next.js + TypeScript</span><a href="#flowy" class="hero-ver" aria-label="Ver más de Flowy"><svg class="icono" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></figcaption>
+      </figure>
     </section>
-    <div class="franja contenedor" aria-label="Enfoque de mi trabajo"><span>Hecho para conectar</span><p>Diseño adaptable</p><span aria-hidden="true">✳</span><p>Contenido claro</p><span aria-hidden="true">✳</span><p>Contacto sencillo</p></div>
+    <nav class="indice-proyectos contenedor" aria-label="Ir a un proyecto">
+      <a href="#mds"><strong>MDS Cotizador</strong><span>Aplicación de escritorio</span></a>
+      <a href="#flowy"><strong>Flowy</strong><span>Interfaz musical</span></a>
+      <a href="#clima"><strong>Clima</strong><span>Consulta del tiempo</span></a>
+    </nav>
     <section class="seccion contenedor" id="proyectos" aria-labelledby="titulo-proyectos">
-      <div class="encabezado-seccion"><div><p class="etiqueta">Aprender haciendo</p><h2 id="titulo-proyectos">Ideas que toman <em>forma.</em></h2></div><p>Interfaces web y herramientas de escritorio: distintas formas de convertir una idea en algo útil.</p></div>
+      <div class="encabezado-seccion"><h2 id="titulo-proyectos">Mis proyectos.</h2><p>Cada uno me ha servido para trabajar en algo distinto. Aquí puedes verlos y probar un ejemplo de MDS.</p></div>
       <article class="mds-feature" id="mds" aria-labelledby="mds-project-title">
         <header class="mds-feature-header">
           <div>
-            <p class="etiqueta">Proyecto destacado · Aplicación de escritorio</p>
+
             <h3 id="mds-project-title">MDS Cotizador<span>.</span></h3>
-            <p class="mds-feature-subtitle">De la propuesta al cobro.<br>Un proceso conectado.</p>
+            <p class="mds-feature-subtitle">Cotizaciones, trabajos y cobros<br>en un mismo programa.</p>
           </div>
           <div class="mds-feature-description">
             <span class="mds-version">Versión 3.1.0</span>
-            <p>Una herramienta para empresas de servicios de montacargas y vehículos. Reúne clientes, equipos, cotizaciones, órdenes de trabajo y seguimiento de cobros en una base local.</p>
+            <p>Desarrollé MDS para organizar servicios de montacargas y vehículos: desde los datos del cliente y el equipo hasta la cotización, el trabajo y los pagos. La información se guarda en una base local.</p>
             <ul class="tecnologias" aria-label="Tecnologías de MDS Cotizador"><li>Python</li><li>SQLite</li><li>CustomTkinter</li><li>ReportLab</li></ul>
           </div>
         </header>
+        <div class="mds-recorrido" aria-label="Etapas del programa">
+          <div class="mds-recorrido-linea" aria-hidden="true"><span></span></div>
+          <ol><li>Cotización</li><li>Orden</li><li>Venta</li><li>Cobro</li></ol>
+        </div>
         <!-- MDS_DEMO_START -->
 <div class="mds-demo" id="mds-demo">
   <div class="mds-appbar">
@@ -74,7 +81,7 @@
   </div>
   <div class="mds-content">
     <section class="mds-panel" id="mds-summary" aria-labelledby="mds-summary-title">
-      <div class="mds-panel-heading"><div><p class="mds-eyebrow">Una operación, distintas etapas</p><h4 id="mds-summary-title">Claridad para dar seguimiento.</h4></div><span class="mds-period">Junio 2026 · Ejemplo</span></div>
+      <div class="mds-panel-heading"><div><h4 id="mds-summary-title">Resumen de la operación.</h4></div><span class="mds-period">Junio 2026 · Ejemplo</span></div>
       <dl class="mds-metrics">
         <div class="mds-metric"><dt>Aceptado del mes</dt><dd>$42,500</dd><dd class="mds-metric-detail">Propuestas autorizadas.</dd></div>
         <div class="mds-metric"><dt>Realizado del mes</dt><dd>$36,800</dd><dd class="mds-metric-detail">Ventas de servicios terminados.</dd></div>
@@ -98,7 +105,7 @@
       <p class="mds-balance-note"><strong>El saldo es actual.</strong> Incluye todas las ventas vigentes menos sus pagos vigentes; no es el saldo histórico al cierre de junio.</p>
     </section>
     <section class="mds-panel" id="mds-quote" aria-labelledby="mds-quote-title">
-      <div class="mds-panel-heading"><div><p class="mds-eyebrow">De los conceptos al total</p><h4 id="mds-quote-title">Una propuesta fácil de revisar.</h4></div><span class="mds-period">Ejemplo en MXN</span></div>
+      <div class="mds-panel-heading"><div><h4 id="mds-quote-title">Cotización de ejemplo.</h4></div><span class="mds-period">Ejemplo en MXN</span></div>
       <div class="mds-quote-layout">
         <div class="mds-quote-controls">
           <p>Un cliente, un equipo y un alcance claro. Este ejemplo permite explorar hasta tres servicios de mantenimiento.</p>
@@ -116,7 +123,7 @@
       </div>
     </section>
     <section class="mds-panel" id="mds-workflow" aria-labelledby="mds-workflow-title">
-      <div class="mds-panel-heading"><div><p class="mds-eyebrow">La trazabilidad de un servicio</p><h4 id="mds-workflow-title">Cada etapa conserva su significado.</h4></div></div>
+      <div class="mds-panel-heading"><div><h4 id="mds-workflow-title">De la propuesta al cobro.</h4></div></div>
       <div class="mds-flow-controls" id="mds-flow-controls" role="group" aria-label="Consultar una etapa del ejemplo" hidden>
         <button class="mds-flow-button" type="button" data-mds-stage="mds-stage-proposal" aria-controls="mds-stage-proposal"><span aria-hidden="true">01</span>Propuesta</button><button class="mds-flow-button" type="button" data-mds-stage="mds-stage-order" aria-controls="mds-stage-order"><span aria-hidden="true">02</span>Orden</button><button class="mds-flow-button" type="button" data-mds-stage="mds-stage-sale" aria-controls="mds-stage-sale"><span aria-hidden="true">03</span>Venta</button><button class="mds-flow-button" type="button" data-mds-stage="mds-stage-payment" aria-controls="mds-stage-payment"><span aria-hidden="true">04</span>Cobro</button>
       </div>
@@ -139,34 +146,35 @@
         <div class="mds-feature-footer"><p>Explora las tres vistas para conocer cómo está organizado el programa.</p><a class="enlace" href="mailto:danielasphalt8@gmail.com?subject=Quiero%20conocer%20MDS%20Cotizador">Hablemos de MDS</a></div>
       </article>
       <div class="proyectos">
-        <article class="proyecto proyecto-flowy" data-proyecto="flowy">
+        <article class="proyecto proyecto-flowy" id="flowy" data-proyecto="flowy">
           <div class="proyecto-meta"><span>Interfaz de streaming</span><span class="insignia">Proyecto personal</span></div>
           <div class="galeria" data-galeria="flowy" role="region" aria-label="Galería de Flowy"><div class="galeria-escena"><img src="media/flowy.webp" width="1400" height="791" loading="lazy" alt="Flowy: perfil de artista y reproductor de música"></div></div>
-          <div class="proyecto-descripcion"><div class="proyecto-titulo"><h3>Flowy<span>.</span></h3><ul class="tecnologias" aria-label="Tecnologías de Flowy"><li>TypeScript</li><li>Next.js</li></ul></div><p>Una exploración de la experiencia de escuchar música: perfiles de artistas, catálogo y una interfaz de reproducción en un mismo espacio.</p><div class="enlaces-proyecto"><a class="enlace-proyecto" href="https://github.com/yossdan/Flowy" target="_blank" rel="noopener noreferrer">Ver código de Flowy<span class="icono-codigo" aria-hidden="true">&lt;/&gt;</span><span class="sr-only"> (abre una nueva pestaña)</span></a><a class="enlace-proyecto enlace-demo" data-demo="flowy" hidden>Visitar demo de Flowy<span class="sr-only"> (abre una nueva pestaña)</span></a></div></div>
+          <div class="proyecto-descripcion"><div class="proyecto-titulo"><h3>Flowy<span>.</span></h3><ul class="tecnologias" aria-label="Tecnologías de Flowy"><li>TypeScript</li><li>Next.js</li></ul></div><p>En Flowy trabajé la interfaz de una plataforma musical: perfiles de artistas, catálogo de canciones y reproductor. Aquí puedes recorrer algunas pantallas.</p><div class="enlaces-proyecto"><a class="enlace-proyecto" href="https://github.com/yossdan/Flowy" target="_blank" rel="noopener noreferrer">Ver código de Flowy<svg class="icono" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="sr-only"> (abre una nueva pestaña)</span></a><a class="enlace-proyecto enlace-demo" data-demo="flowy" hidden>Visitar demo de Flowy<span class="sr-only"> (abre una nueva pestaña)</span></a></div></div>
         </article>
-        <article class="proyecto proyecto-clima" data-proyecto="clima">
+        <article class="proyecto proyecto-clima" id="clima" data-proyecto="clima">
           <div class="proyecto-meta"><span>Consulta del tiempo</span><span class="insignia">Proyecto personal</span></div>
           <div class="galeria" data-galeria="clima" role="region" aria-label="Galería de Clima"><div class="galeria-escena"><img src="media/1.JPG" width="1280" height="619" loading="lazy" alt="Clima: consulta por ciudad, temperatura y pronóstico de los próximos días"></div></div>
-          <div class="proyecto-descripcion"><div class="proyecto-titulo"><h3>Clima<span>.</span></h3><ul class="tecnologias" aria-label="Tecnologías de Clima"><li>JavaScript</li><li>API</li></ul></div><p>El tiempo de una ciudad, de un vistazo. Una interfaz para consultar temperatura, pronóstico, humedad y viento con datos de OpenWeather.</p><div class="enlaces-proyecto"><a class="enlace-proyecto" href="https://github.com/yossdan/Clima" target="_blank" rel="noopener noreferrer">Ver código de Clima<span class="icono-codigo" aria-hidden="true">&lt;/&gt;</span><span class="sr-only"> (abre una nueva pestaña)</span></a><a class="enlace-proyecto enlace-demo" data-demo="clima" hidden>Visitar demo de Clima<span class="sr-only"> (abre una nueva pestaña)</span></a></div></div>
+          <div class="proyecto-descripcion"><div class="proyecto-titulo"><h3>Clima<span>.</span></h3><ul class="tecnologias" aria-label="Tecnologías de Clima"><li>JavaScript</li><li>API</li></ul></div><p>Una página para buscar una ciudad y consultar su temperatura, humedad, viento y pronóstico. Los datos vienen de OpenWeather.</p><div class="enlaces-proyecto"><a class="enlace-proyecto" href="https://github.com/yossdan/Clima" target="_blank" rel="noopener noreferrer">Ver código de Clima<svg class="icono" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="sr-only"> (abre una nueva pestaña)</span></a><a class="enlace-proyecto enlace-demo" data-demo="clima" hidden>Visitar demo de Clima<span class="sr-only"> (abre una nueva pestaña)</span></a></div></div>
         </article>
       </div>
-      <a class="todos-proyectos" href="https://github.com/yossdan" target="_blank" rel="noopener noreferrer">Más de lo que construyo, en GitHub <span class="sr-only">(abre una nueva pestaña)</span><span aria-hidden="true">&lt;/&gt;</span></a>
+      <a class="todos-proyectos" href="https://github.com/yossdan" target="_blank" rel="noopener noreferrer">Más de lo que construyo, en GitHub <span class="sr-only">(abre una nueva pestaña)</span><svg class="icono" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></a>
     </section>
-    <section class="servicios-fondo" id="servicios" aria-labelledby="titulo-servicios"><div class="seccion contenedor">
-      <div class="encabezado-seccion"><div><p class="etiqueta">Una web a tu medida</p><h2 id="titulo-servicios">Lo esencial.<br><em>Bien pensado.</em></h2></div><p>Tu negocio tiene algo que contar. Hagamos que sea fácil descubrirlo y ponerse en contacto contigo.</p></div>
+    <section class="servicios-fondo" id="servicios" aria-labelledby="titulo-servicios"><div class="seccion contenedor servicios-layout">
+      <div class="servicios-intro"><h2 id="titulo-servicios">¿Necesitas<br>una página?</h2><p>Puedo ayudarte a presentar tu negocio y hacer que sea más fácil encontrarte y escribirte.</p><a class="enlace" href="#contacto">Cuéntame qué necesitas</a></div>
       <div class="servicios">
-        <article><div class="servicio-icono" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M9 8.5h1M13 8.5h1M9 17h8M9 22h13"/></svg></div><h3>Una buena primera impresión</h3><p>Una página para presentar tu historia, servicios, menú o catálogo informativo, que se vea bien en computadora y celular.</p></article>
-        <article><div class="servicio-icono" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M10 10h12M10 16h12M10 22h7"/></svg></div><h3>Tu información, en su lugar</h3><p>Fotografías, horarios y ubicación organizados para que tus visitantes encuentren lo que necesitan sin dar vueltas.</p></article>
-        <article><div class="servicio-icono" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M27 15a11 11 0 0 1-11 11H5l2-6A11 11 0 1 1 27 15Z"/><path d="M10 13h12M10 18h8"/></svg></div><h3>Una conversación más cerca</h3><p>Enlaces de contacto para recibir consultas, solicitudes de citas o cotizaciones que tú confirmas directamente.</p></article>
-      </div><p class="aclaracion">Cada proyecto empieza con una conversación: acordamos alcance, precio, plazo, dominio y alojamiento.</p>
+        <article><h3>Presentar tu negocio</h3><p>Tu historia, servicios, menú o catálogo informativo en una página que se pueda consultar desde el celular.</p></article>
+        <article><h3>Ordenar la información</h3><p>Fotografías, horarios y ubicación para que tus clientes encuentren lo que buscan.</p></article>
+        <article><h3>Facilitar el contacto</h3><p>Enlaces para recibir consultas o solicitudes de citas y cotizaciones que tú confirmas directamente.</p></article>
+      </div>
+      <p class="aclaracion">Antes de empezar acordamos qué incluye el proyecto, el precio, los plazos, el dominio y el alojamiento.</p>
     </div></section>
     <section class="sobre-mi seccion contenedor" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
-      <div class="sobre-visual" aria-hidden="true"><span class="sobre-monograma">di<span>.</span></span><span class="sobre-firma">Curiosidad en cada línea.</span></div>
-      <div class="sobre-texto"><p class="etiqueta">Un poco sobre mí</p><h2 id="titulo-sobre-mi">Construyo, aprendo<br>y vuelvo a <em>crear.</em></h2><p>Soy Daniel Yosef Iuit Can. Estoy construyendo mi camino como desarrollador a través de proyectos web, aplicaciones de escritorio y mucha práctica.</p><p>Me interesa convertir ideas en páginas sencillas de entender y agradables de usar. Este portafolio reúne lo que voy creando y aprendiendo en el proceso.</p><a class="enlace" href="https://github.com/yossdan" target="_blank" rel="noopener noreferrer">Conoce mi trabajo en GitHub<span class="sr-only"> (abre una nueva pestaña)</span></a></div>
+      <h2 id="titulo-sobre-mi">Un poco<br>sobre mí.</h2>
+      <div class="sobre-texto"><p>Soy Daniel Yosef Iuit Can. Estoy aprendiendo desarrollo con proyectos web y aplicaciones de escritorio.</p><p>Me interesa que lo que hago sea fácil de entender y de usar. Este portafolio es donde voy juntando lo que construyo y aprendo en el proceso.</p><a class="enlace" href="https://github.com/yossdan" target="_blank" rel="noopener noreferrer">También estoy en GitHub<span class="sr-only"> (abre una nueva pestaña)</span></a></div>
     </section>
-    <section class="contacto contenedor" id="contacto" aria-labelledby="titulo-contacto"><div class="contacto-texto"><p class="etiqueta">El siguiente paso empieza aquí</p><h2 id="titulo-contacto">Hagamos espacio<br>para <em>tu idea.</em></h2><p>Cuéntame de tu negocio y de lo que te gustaría crear. Revisamos juntos qué puede incluir tu página.</p><a class="boton boton-claro" href="mailto:danielasphalt8@gmail.com?subject=Una%20idea%20para%20mi%20p%C3%A1gina%20web">Hablemos de tu proyecto</a><div class="contacto-correo"><a class="correo" href="mailto:danielasphalt8@gmail.com">danielasphalt8@gmail.com</a><button type="button" id="copiar-correo" hidden aria-label="Copiar correo electrónico">Copiar correo</button></div><p class="copia-estado" id="copia-estado" role="status" aria-live="polite"></p></div><span class="contacto-decoracion" aria-hidden="true">hola<span>.</span></span></section>
+    <section class="contacto contenedor" id="contacto" aria-labelledby="titulo-contacto"><div class="contacto-texto"><h2 id="titulo-contacto">Hablemos de<br>tu proyecto.</h2><p>Escríbeme qué tienes en mente. Podemos revisar qué necesitas y por dónde empezar.</p><a class="boton boton-claro" href="mailto:danielasphalt8@gmail.com?subject=Una%20idea%20para%20mi%20p%C3%A1gina%20web">Enviar un correo<svg class="icono" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><div class="contacto-datos"><a class="correo" href="mailto:danielasphalt8@gmail.com">danielasphalt8@gmail.com</a><button type="button" id="copiar-correo" hidden aria-label="Copiar correo electrónico">Copiar correo</button><p class="copia-estado" id="copia-estado" role="status" aria-live="polite"></p></div></section>
   </main>
-  <footer class="pie contenedor"><a href="#inicio" class="marca" aria-label="Volver al inicio">di<span>.</span></a><p>Daniel Yosef Iuit Can<span>Hecho con curiosidad y muchas ganas de crear.</span></p><a href="https://github.com/yossdan" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre una nueva pestaña)</span></a></footer>
+  <footer class="pie contenedor"><a href="#inicio" class="marca" aria-label="Volver al inicio">di<span>.</span></a><p>Daniel Yosef Iuit Can<span>Web y aplicaciones de escritorio.</span></p><a href="https://github.com/yossdan" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (abre una nueva pestaña)</span></a></footer>
   <dialog class="visor" id="visor-imagen" aria-labelledby="visor-titulo"><div class="visor-cabecera"><p id="visor-titulo">Vista del proyecto</p><button class="visor-cerrar" type="button">Cerrar <span aria-hidden="true">×</span></button></div><img id="visor-foto" alt=""></dialog>
 </body>
 </html>
