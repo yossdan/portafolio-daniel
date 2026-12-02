@@ -14,7 +14,7 @@
   <link rel="preload" href="media/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mds-demo.css">
-  <link rel="stylesheet" href="showcase.css?v=20261202d">
+  <link rel="stylesheet" href="showcase.css?v=20261202h">
   <script src="proyectos.js" defer></script>
   <script src="galeria.js" defer></script>
   <script src="main.js" defer></script>
@@ -22,9 +22,15 @@
   <script src="vendor/gsap/gsap.min.js" defer></script>
   <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="showcase.js?v=20261202e" defer></script>
-  <script src="motion.js?v=20261202d" defer></script>
+  <script src="motion.js?v=20261202h" defer></script>
 </head>
 <body>
+  <div class="opening" id="opening" hidden>
+    <div class="opening-flood" aria-hidden="true"></div>
+    <div class="opening-mark" aria-hidden="true">di<span>.</span></div>
+    <svg class="opening-cursor" aria-hidden="true" viewBox="0 0 40 48"><path d="M4 3v34l9-8 7 15 7-4-7-14 13-1Z"/></svg>
+    <button class="opening-skip" type="button">Saltar animación</button>
+  </div>
   <a class="saltar" href="#contenido">Ir al contenido</a>
   <header class="cabecera contenedor">
     <a class="identidad" href="#inicio" aria-label="Daniel Iuit, inicio"><span class="marca">di<span>.</span></span><span class="nombre-marca">Daniel Iuit</span></a>

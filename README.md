@@ -27,3 +27,5 @@ El portafolio está hecho con HTML, CSS y JavaScript. Puedes descargar este repo
 ## Contacto
 
 Si quieres hablar de algún proyecto, puedes escribirme a [danielasphalt8@gmail.com](mailto:danielasphalt8@gmail.com).
+
+Al entrar, un cursor pulsa mi logo y una onda abre el portafolio. Las vistas de los proyectos se acomodan con perspectiva al bajar. Puedes saltar la entrada o reducir el movimiento con el botón de la página.
