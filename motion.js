@@ -25,10 +25,10 @@
       intro.from('.hero-name',{yPercent:65,opacity:.3,rotate:3,duration:.9,stagger:.12,clearProps:'transform,opacity'})
         .from('.hero-layer',{y:90,rotate:0,rotationX:18,rotationY:-12,z:-120,scale:.95,opacity:.3,duration:1.1,stagger:.13,clearProps:'opacity'},.12);
       // Each project leaves the stack in a different direction as the work opens up.
-      gsap.timeline({scrollTrigger:{trigger:'.presentacion',start:'top top',end:desktop?'+=520':'bottom top',pin:desktop&&innerHeight>=740,pinSpacing:true,scrub:.8}})
-        .to('.hero-layer-toyota',{y:-95,x:desktop?-45:-12,rotation:-12,rotationY:-16,z:90,ease:'none'},0)
-        .to('.hero-layer-excel',{y:-35,x:desktop?35:10,rotation:9,rotationY:12,z:45,ease:'none'},0)
-        .to('.hero-layer-flowy',{y:45,rotation:-7,rotationX:12,z:120,ease:'none'},0);
+      gsap.timeline({scrollTrigger:{trigger:desktop?'.presentacion':'.hero-stack',start:desktop?'top top':'top 55%',end:desktop?'+=520':'bottom top',pin:desktop&&innerHeight>=740,pinSpacing:true,scrub:.8}})
+        .to('.hero-layer-toyota',{y:desktop?-95:-40,x:desktop?-45:-6,rotation:desktop?-12:-9,rotationY:-16,z:desktop?90:-35,ease:'none'},0)
+        .to('.hero-layer-excel',{y:desktop?-35:-12,x:desktop?35:6,rotation:desktop?9:7,rotationY:12,z:desktop?45:-60,ease:'none'},0)
+        .to('.hero-layer-flowy',{y:desktop?45:25,rotation:-7,rotationX:12,z:desktop?120:20,ease:'none'},0);
       gsap.from('.encabezado-seccion h2',{x:desktop?-65:-20,opacity:.3,duration:.9,ease:'power4.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.encabezado-seccion',start:'top 90%',once:true}});
       const focusCleanups=[];
       if(desktop&&context.conditions.finePointer){
@@ -52,20 +52,39 @@
       }
       const assemble=(element,trigger,vars)=>{
         if(!element)return;
-        const tween=gsap.from(element,{...vars,duration:1.15,ease:'power4.out',clearProps:'transform,opacity',scrollTrigger:{trigger,start:'clamp(top 88%)',once:true}});
-        // A keyboard visitor should never chase a moving control.
-        const settle=()=>{tween.progress(1);tween.scrollTrigger?.kill();};
-        element.addEventListener('focusin',settle);
-        focusCleanups.push(()=>element.removeEventListener('focusin',settle));
+        const {transformPerspective,...motion}=vars;
+        // Perspective is a camera setting, not an entrance property to tween to zero.
+        if(transformPerspective)gsap.set(element,{transformPerspective});
+        const tween=gsap.from(element,{...motion,duration:desktop?1.15:1,ease:'power4.out',clearProps:'transform,opacity',scrollTrigger:{trigger,start:'clamp(top 88%)',once:true}});
+        let pressing=false,releaseTimer;
+        const settle=()=>{clearTimeout(releaseTimer);pressing=false;tween.progress(1).pause();tween.scrollTrigger?.kill();};
+        const focus=()=>{if(!pressing)settle();};
+        const press=event=>{
+          if(!event.target.closest('button,a,input,select,textarea,summary,[role="tab"]'))return;
+          pressing=true;clearTimeout(releaseTimer);tween.pause();
+        };
+        // Freeze under the finger; only restore the final position after the click lands.
+        const release=()=>{if(pressing)releaseTimer=setTimeout(settle,250);};
+        const clicked=()=>{if(pressing)settle();};
+        element.addEventListener('focusin',focus);
+        element.addEventListener('pointerdown',press,{passive:true});
+        element.addEventListener('click',clicked);
+        window.addEventListener('pointerup',release,{passive:true});
+        window.addEventListener('pointercancel',release,{passive:true});
+        focusCleanups.push(()=>{
+          clearTimeout(releaseTimer);element.removeEventListener('focusin',focus);
+          element.removeEventListener('pointerdown',press);element.removeEventListener('click',clicked);
+          window.removeEventListener('pointerup',release);window.removeEventListener('pointercancel',release);
+        });
       };
       document.querySelectorAll('.case-heading').forEach(heading=>{
-        assemble(heading.children[0],heading,{rotationX:desktop?24:8,y:55,opacity:.35,transformOrigin:'50% 100%'});
-        assemble(heading.children[1],heading,{rotationY:desktop?-12:0,x:desktop?45:0,y:35,opacity:.5});
+        assemble(heading.children[0],heading,{rotationX:desktop?24:20,y:55,opacity:.35,transformOrigin:'50% 100%'});
+        assemble(heading.children[1],heading,{rotationY:desktop?-12:-8,x:desktop?45:0,y:35,opacity:.5});
       });
       document.querySelectorAll('.case-stage').forEach((stage,i)=>{
-        assemble(stage.querySelector('.studio'),stage,{rotationX:desktop?18:6,rotationY:desktop?(i?-16:16):0,z:desktop?-180:0,y:desktop?100:40,scale:.96,opacity:.5,transformOrigin:'50% 80%'});
+        assemble(stage.querySelector('.studio'),stage,{rotationX:desktop?18:14,rotationY:desktop?(i?-16:16):(i?-12:12),z:desktop?-180:-100,y:desktop?100:55,scale:.96,opacity:.5,transformOrigin:'50% 80%'});
       });
-      assemble(document.querySelector('.mds-demo'),'.mds-demo',{rotationX:desktop?16:6,y:70,z:desktop?-120:0,opacity:.5,transformPerspective:1600});
+      assemble(document.querySelector('.mds-demo'),'.mds-demo',{rotationX:desktop?16:12,rotationY:desktop?0:-10,y:desktop?70:50,z:desktop?-120:-100,opacity:.5,transformPerspective:1600});
       gsap.from('.activity-list li',{x:30,opacity:.2,duration:.6,stagger:.12,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.activity-list',start:'clamp(top 88%)',once:true}});
       document.querySelectorAll('.data-wire').forEach(wire=>{
         const length=wire.getTotalLength();
@@ -74,12 +93,17 @@
       const track=document.querySelector('.mds-recorrido');
       gsap.fromTo(track.querySelector('span'),{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:track,start:'clamp(top 80%)',end:'clamp(top 40%)',scrub:.35}});
       document.querySelectorAll('.proyecto .galeria').forEach((gallery,i)=>{
-        assemble(gallery,gallery,{y:75,rotationY:desktop?(i?18:-18):0,rotationX:desktop?10:4,z:desktop?-120:0,transformPerspective:1400,rotation:i?3:-3,scale:.96,opacity:.45});
+        assemble(gallery,gallery,{y:75,rotationY:desktop?(i?18:-18):(i?14:-14),rotationX:desktop?10:12,z:desktop?-120:-90,transformPerspective:1400,rotation:desktop?(i?3:-3):0,scale:.96,opacity:.45});
       });
       if(desktop) {
         gsap.timeline({scrollTrigger:{trigger:'.foody-stage',start:'clamp(top 90%)',end:'clamp(center 55%)',scrub:.7}})
           .from('.food-recipe',{x:95,y:55,rotation:-9,rotationY:-22,z:-100,ease:'none'},0)
           .from('.food-social',{x:-70,y:100,rotation:9,rotationY:22,z:100,ease:'none'},0);
+      }
+      if(!desktop){
+        document.querySelectorAll('.food-phone').forEach((phone,i)=>{
+          assemble(phone,phone,{rotationY:i?18:-18,rotationX:12,z:-110,y:55,scale:.96,opacity:.5,transformPerspective:1100});
+        });
       }
       gsap.from('.contacto h2',{yPercent:30,opacity:.3,duration:.9,ease:'power4.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.contacto',start:'clamp(top 88%)',once:true}});
       return ()=>focusCleanups.forEach(cleanup=>cleanup());
@@ -98,7 +122,7 @@
     const destination=document.querySelector('.cabecera .marca').getBoundingClientRect();
     const source=mark.getBoundingClientRect();
     let done=false,watchdog;
-    const skip=()=>finishOpening(true);
+    const skip=()=>finishOpening?.(true);
     const keyboard=event=>{if(event.key==='Escape'||event.key==='Tab')skip();};
     finishOpening=(start=true)=>{
       if(done)return;done=true;clearTimeout(watchdog);

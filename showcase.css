@@ -40,3 +40,11 @@ html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] *,html[data-mot
 @media(prefers-reduced-motion:reduce){.opening{display:none!important}}
 
 @media(max-width:760px){.hero-name+.hero-name{margin-left:.2em}.hero-name+.hero-name::before{content:none}}
+
+/* Keep native scrolling and zoom while touch controls settle immediately. */
+button,a,summary{touch-action:manipulation}
+@media(max-width:899px){
+  .studio input,.studio select,.studio textarea,.studio .type-rows select{font-size:16px}
+  .motion-toggle{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .opening-skip{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+}
