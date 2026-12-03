@@ -14,7 +14,7 @@
   <link rel="preload" href="media/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mds-demo.css">
-  <link rel="stylesheet" href="showcase.css?v=20261202mobile2">
+  <link rel="stylesheet" href="showcase.css?v=20261202spatial2">
   <script src="proyectos.js" defer></script>
   <script src="galeria.js" defer></script>
   <script src="main.js" defer></script>
@@ -22,7 +22,7 @@
   <script src="vendor/gsap/gsap.min.js" defer></script>
   <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="showcase.js?v=20261202e" defer></script>
-  <script src="motion.js?v=20261202mobile2" defer></script>
+  <script src="motion.js?v=20261202spatial2" defer></script>
 </head>
 <body>
   <div class="opening" id="opening" hidden>
@@ -42,7 +42,7 @@
   <main id="contenido">
     <section class="presentacion contenedor" id="inicio" aria-labelledby="titulo">
       <div class="presentacion-texto">
-        <h1 id="titulo"><span class="hero-name">Daniel</span><span class="hero-name">Iuit.</span></h1>
+        <h1 id="titulo" aria-label="Daniel Iuit."><span class="hero-name" aria-hidden="true"><span class="hero-letter">D</span><span class="hero-letter">a</span><span class="hero-letter">n</span><span class="hero-letter">i</span><span class="hero-letter">e</span><span class="hero-letter">l</span></span><span class="hero-name" aria-hidden="true"><span class="hero-letter">I</span><span class="hero-letter">u</span><span class="hero-letter">i</span><span class="hero-letter">t</span><span class="hero-letter">.</span></span></h1>
         <p class="hero-rol">Desarrollo web,<br>escritorio y Android.</p>
         <p class="introduccion">Soy Daniel. Desarrollo herramientas para organizar información y convertir procesos en interfaces que se puedan usar. Aquí te enseño lo que he construido.</p>
         <div class="acciones"><a class="boton" href="#proyectos">Ver mis proyectos<svg class="icono" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a><a class="enlace" href="#contacto">Escríbeme</a></div>
@@ -87,7 +87,22 @@
       </article>
       <article class="case-study case-excel" id="excelsql" aria-labelledby="excel-title">
         <header class="case-heading"><div><h3 id="excel-title">ExcelSQL<span>.</span></h3><p class="case-subtitle">De hojas sueltas<br>a datos relacionados.</p></div><div class="case-story"><p>En noviembre de 2025 desarrollamos una aplicación de escritorio para convertir Excel en SQL. Lo interesante era poder revisar los tipos, las llaves y las relaciones antes de generar las tablas y sus datos.</p><ul class="tecnologias"><li>Java 17</li><li>Swing</li><li>Apache POI</li><li>FlatLaf</li><li>Gson</li><li>MySQL</li><li>PostgreSQL</li></ul></div></header>
-        <div class="data-journey" aria-label="Proceso de ExcelSQL"><span>Archivo Excel</span><svg viewBox="0 0 160 24" aria-hidden="true"><path class="data-wire" d="M0 12h154m-8-6 6 6-6 6"/></svg><span>Esquema</span><svg viewBox="0 0 160 24" aria-hidden="true"><path class="data-wire" d="M0 12h154m-8-6 6 6-6 6"/></svg><span>SQL</span></div>
+        <figure class="data-theater" aria-label="Del archivo Excel al código SQL">
+          <div class="data-camera" aria-hidden="true"><div class="data-cube">
+            <div class="data-face data-face-sheet"><strong>Archivo Excel</strong><span class="data-filename">clientes.xlsx</span><table><thead><tr><th>id</th><th>nombre</th><th>ciudad</th></tr></thead><tbody><tr><td>1</td><td>Cliente A</td><td>Mérida</td></tr><tr><td>2</td><td>Cliente B</td><td>Campeche</td></tr><tr><td>3</td><td>Cliente C</td><td>Valladolid</td></tr></tbody></table></div>
+            <div class="data-face data-face-schema"><strong>Esquema relacional</strong><div class="data-entity"><b>clientes</b><span>id · INTEGER · PK</span><span>nombre · VARCHAR</span></div><div class="data-connection">1 <svg viewBox="0 0 140 20"><path d="M0 10h136m-7-5 7 5-7 5"/></svg> N</div><div class="data-entity"><b>pedidos</b><span>cliente_id · INTEGER · FK</span></div></div>
+            <div class="data-face data-face-sql"><strong>Código SQL</strong><pre><code><b>CREATE TABLE</b> clientes (
+  id <b>INTEGER PRIMARY KEY</b>,
+  nombre <b>VARCHAR</b>(120),
+  ciudad <b>VARCHAR</b>(120)
+);
+
+<b>INSERT INTO</b> clientes
+<b>VALUES</b> (1, 'Cliente A',
+        'Mérida');</code></pre></div>
+          </div></div>
+          <figcaption>Una hoja, una estructura, una base de datos.<span>Recorrido conceptual con datos de ejemplo.</span></figcaption>
+        </figure>
         <div class="case-stage excel-stage"><div class="studio excel-studio" data-studio="excel"><div class="studio-bar"><strong>ExcelSQL<span>Database Migration Studio</span></strong><span class="studio-demo">Concepto · Datos ficticios</span></div><div class="studio-shell"><div class="studio-tabs" hidden aria-label="Vistas de ExcelSQL"><button type="button" data-view="excel-import">Hojas</button><button type="button" data-view="excel-types">Columnas</button><button type="button" data-view="excel-relations">Relaciones</button><button type="button" data-view="excel-code">SQL</button></div><div class="studio-content">
           <section id="excel-import" class="studio-panel"><div class="panel-heading"><h4>Todo empieza con una hoja.</h4><span>ventas_ejemplo.xlsx</span></div><div class="workbook-tabs"><span>clientes</span><span>pedidos</span></div><div class="studio-table-wrap" tabindex="0" role="region" aria-label="Hoja de clientes de ejemplo"><table class="studio-table sheet-table"><thead><tr><th>id</th><th>nombre</th><th>ciudad</th><th>activo</th></tr></thead><tbody><tr><td>1</td><td>Cliente A</td><td>Mérida</td><td>TRUE</td></tr><tr><td>2</td><td>Cliente B</td><td>Campeche</td><td>TRUE</td></tr><tr><td>3</td><td>Cliente C</td><td>Valladolid</td><td>FALSE</td></tr></tbody></table></div><div class="import-footer"><p>2 hojas de ejemplo · clientes + pedidos</p><button type="button" class="studio-action" data-open-view="excel-types">Analizar ejemplo <span aria-hidden="true">→</span></button></div><p class="field-hint">Vista ilustrativa: aquí no se cargan archivos personales.</p></section>
           <section id="excel-types" class="studio-panel"><div class="panel-heading"><h4>Revisar antes de convertir.</h4><span>Tabla: clientes</span></div><p>Los valores sugieren un tipo; la decisión se puede ajustar.</p><div class="type-rows"><div><code>id</code><span>1, 2, 3</span><strong>INTEGER · PK</strong></div><div><code>nombre</code><span>Cliente A</span><strong>VARCHAR(120)</strong></div><div><code>ciudad</code><span>Mérida</span><label class="sr-only" for="city-type">Tipo SQL de ciudad</label><select id="city-type"><option value="varchar">VARCHAR(120)</option><option value="text">TEXT</option></select></div><div><code>activo</code><span>TRUE / FALSE</span><strong>BOOLEAN</strong></div></div><button type="button" class="studio-action" data-open-view="excel-relations">Ver relaciones <span aria-hidden="true">→</span></button></section>

@@ -22,7 +22,7 @@
     media.add({desktop:'(min-width: 900px) and (min-height: 740px)',mobile:'(max-width: 899px), (max-height: 739px)',finePointer:'(hover: hover) and (pointer: fine)'},context=>{
       const desktop=context.conditions.desktop;
       const intro=gsap.timeline({defaults:{ease:'power4.out'}});
-      intro.from('.hero-name',{yPercent:65,opacity:.3,rotate:3,duration:.9,stagger:.12,clearProps:'transform,opacity'})
+      intro.from('.hero-letter',{yPercent:45,rotationX:-80,z:-80,opacity:.25,duration:.9,stagger:{each:.035,from:'start'},clearProps:'transform,opacity'})
         .from('.hero-layer',{y:90,rotate:0,rotationX:18,rotationY:-12,z:-120,scale:.95,opacity:.3,duration:1.1,stagger:.13,clearProps:'opacity'},.12);
       // Each project leaves the stack in a different direction as the work opens up.
       gsap.timeline({scrollTrigger:{trigger:desktop?'.presentacion':'.hero-stack',start:desktop?'top top':'top 55%',end:desktop?'+=520':'bottom top',pin:desktop&&innerHeight>=740,pinSpacing:true,scrub:.8}})
@@ -86,10 +86,15 @@
       });
       assemble(document.querySelector('.mds-demo'),'.mds-demo',{rotationX:desktop?16:12,rotationY:desktop?0:-10,y:desktop?70:50,z:desktop?-120:-100,opacity:.5,transformPerspective:1600});
       gsap.from('.activity-list li',{x:30,opacity:.2,duration:.6,stagger:.12,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.activity-list',start:'clamp(top 88%)',once:true}});
-      document.querySelectorAll('.data-wire').forEach(wire=>{
-        const length=wire.getTotalLength();
-        gsap.fromTo(wire,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.data-journey',start:'clamp(top 85%)',end:'clamp(top 48%)',scrub:.45}});
-      });
+      const theater=document.querySelector('.data-theater');
+      theater.classList.add('is-spatial');
+      focusCleanups.push(()=>theater.classList.remove('is-spatial'));
+      gsap.timeline({scrollTrigger:{trigger:theater,start:'clamp(top 35%)',end:'clamp(bottom 75%)',scrub:.45,invalidateOnRefresh:true}})
+        .fromTo('.data-cube',{rotationY:-12,rotationX:8},{rotationY:0,rotationX:0,duration:.3,ease:'power2.out'})
+        .to('.data-cube',{rotationY:-90,rotationX:-6,duration:.7,ease:'power2.inOut'},.5)
+        .to('.data-cube',{rotationX:0,duration:.2},1.2)
+        .to('.data-cube',{rotationY:-180,rotationX:8,duration:.7,ease:'power2.inOut'},1.6)
+        .to('.data-cube',{rotationX:0,duration:.2},2.3);
       const track=document.querySelector('.mds-recorrido');
       gsap.fromTo(track.querySelector('span'),{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:track,start:'clamp(top 80%)',end:'clamp(top 40%)',scrub:.35}});
       document.querySelectorAll('.proyecto .galeria').forEach((gallery,i)=>{
