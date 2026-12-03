@@ -14,15 +14,15 @@
   <link rel="preload" href="media/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mds-demo.css">
-  <link rel="stylesheet" href="showcase.css?v=20261202spatial2">
+  <link rel="stylesheet" href="showcase.css?v=20261202fold1">
   <script src="proyectos.js" defer></script>
   <script src="galeria.js" defer></script>
   <script src="main.js" defer></script>
   <script src="mds-demo.js" defer></script>
   <script src="vendor/gsap/gsap.min.js" defer></script>
   <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
-  <script src="showcase.js?v=20261202e" defer></script>
-  <script src="motion.js?v=20261202spatial2" defer></script>
+  <script src="showcase.js?v=20261202fold1" defer></script>
+  <script src="motion.js?v=20261202fold1" defer></script>
 </head>
 <body>
   <div class="opening" id="opening" hidden>
@@ -124,9 +124,14 @@
             <ul class="tecnologias" aria-label="Tecnologías de MDS Cotizador"><li>Python</li><li>SQLite</li><li>CustomTkinter</li><li>ReportLab</li></ul>
           </div>
         </header>
-        <div class="mds-recorrido" aria-label="Etapas del programa">
+        <div class="mds-recorrido mds-paper-trail" aria-label="Etapas del programa">
           <div class="mds-recorrido-linea" aria-hidden="true"><span></span></div>
-          <ol><li>Cotización</li><li>Orden</li><li>Venta</li><li>Cobro</li></ol>
+          <ol>
+            <li><strong>Cotización</strong><span>Cliente y equipo</span><span>Servicios e importe</span><small>Definir el alcance.</small></li>
+            <li><strong>Orden</strong><span>Propuesta autorizada</span><span>Trabajo por realizar</span><small>Pasar al trabajo.</small></li>
+            <li><strong>Venta</strong><span>Servicio realizado</span><span>Importe de la venta</span><small>Registrar lo realizado.</small></li>
+            <li><strong>Cobro</strong><span>Pago registrado</span><span>Saldo pendiente</span><small>Seguir los pagos.</small></li>
+          </ol>
         </div>
         <!-- MDS_DEMO_START -->
 <div class="mds-demo" id="mds-demo">

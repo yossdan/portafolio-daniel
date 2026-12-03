@@ -17,7 +17,7 @@
     toggle.hidden=false;toggle.setAttribute('aria-pressed',String(off));
     toggle.textContent=preference.matches?'Movimiento reducido por tu sistema':off?'Activar animaciones':'Reducir movimiento';
     toggle.disabled=preference.matches;
-    if(off){gsap.killTweensOf('.studio-panel,.relation-wire');gsap.set('.studio-panel,.relation-wire',{clearProps:'transform,opacity,strokeDasharray,strokeDashoffset'});ScrollTrigger.refresh();return;}
+    if(off){gsap.killTweensOf('.studio-panel,.relation-wire,[data-capture-step]');gsap.set('.studio-panel,.relation-wire,[data-capture-step]',{clearProps:'transform,opacity,strokeDasharray,strokeDashoffset'});ScrollTrigger.refresh();return;}
     media=gsap.matchMedia();
     media.add({desktop:'(min-width: 900px) and (min-height: 740px)',mobile:'(max-width: 899px), (max-height: 739px)',finePointer:'(hover: hover) and (pointer: fine)'},context=>{
       const desktop=context.conditions.desktop;
@@ -96,7 +96,9 @@
         .to('.data-cube',{rotationY:-180,rotationX:8,duration:.7,ease:'power2.inOut'},1.6)
         .to('.data-cube',{rotationX:0,duration:.2},2.3);
       const track=document.querySelector('.mds-recorrido');
-      gsap.fromTo(track.querySelector('span'),{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:track,start:'clamp(top 80%)',end:'clamp(top 40%)',scrub:.35}});
+      track.querySelectorAll('li').forEach((paper,i)=>{
+        assemble(paper,paper,{rotationY:(i%2?-1:1)*(desktop?60:48),rotationX:8,z:-90,y:35,opacity:.45});
+      });
       document.querySelectorAll('.proyecto .galeria').forEach((gallery,i)=>{
         assemble(gallery,gallery,{y:75,rotationY:desktop?(i?18:-18):(i?14:-14),rotationX:desktop?10:12,z:desktop?-120:-90,transformPerspective:1400,rotation:desktop?(i?3:-3):0,scale:.96,opacity:.45});
       });
@@ -110,7 +112,11 @@
           assemble(phone,phone,{rotationY:i?18:-18,rotationX:12,z:-110,y:55,scale:.96,opacity:.5,transformPerspective:1100});
         });
       }
-      gsap.from('.contacto h2',{yPercent:30,opacity:.3,duration:.9,ease:'power4.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.contacto',start:'clamp(top 88%)',once:true}});
+      document.querySelectorAll('.servicios article').forEach((service,i)=>{
+        assemble(service,service,{rotationY:(i%2?-1:1)*(desktop?24:18),rotationX:8,z:-65,y:35,opacity:.4});
+      });
+      assemble(document.querySelector('.sobre-mi h2'),'.sobre-mi',{rotationX:32,y:45,z:-75,opacity:.4,transformOrigin:'50% 100%'});
+      assemble(document.querySelector('.contacto'),'.contacto',{rotationX:24,z:-150,y:65,scale:.96,opacity:.6,transformPerspective:1600,transformOrigin:'50% 70%'});
       return ()=>focusCleanups.forEach(cleanup=>cleanup());
     });
   }

@@ -21,6 +21,11 @@
     function open(id, animate=true) {
       const selected=buttons.find(button=>button.dataset.view===id);
       if(!selected) return;
+      if(window.gsap){
+        const targets=panels.flatMap(panel=>[panel,...panel.querySelectorAll('.relation-wire')]);
+        gsap.killTweensOf(targets);
+        gsap.set(targets,{clearProps:'transform,opacity,strokeDasharray,strokeDashoffset'});
+      }
       buttons.forEach(button=>{
         const active=button===selected;
         button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
@@ -39,7 +44,7 @@
         if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(index+1)%buttons.length;
         else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(index-1+buttons.length)%buttons.length;
         else if(event.key==='Home')next=0;else if(event.key==='End')next=buttons.length-1;else return;
-        event.preventDefault();open(buttons[next].dataset.view);buttons[next].focus();
+        event.preventDefault();open(buttons[next].dataset.view,false);buttons[next].focus();
       });
       openViews.set(id,()=>{open(id);button.focus({preventScroll:true});});
     });
