@@ -14,20 +14,25 @@
   <link rel="preload" href="media/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mds-demo.css">
-  <link rel="stylesheet" href="showcase.css?v=20261202fold1">
+  <link rel="stylesheet" href="showcase.css?v=20261202opening2">
   <script src="proyectos.js" defer></script>
   <script src="galeria.js" defer></script>
   <script src="main.js" defer></script>
   <script src="mds-demo.js" defer></script>
   <script src="vendor/gsap/gsap.min.js" defer></script>
   <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
-  <script src="showcase.js?v=20261202fold1" defer></script>
-  <script src="motion.js?v=20261202fold1" defer></script>
+  <script src="showcase.js?v=20261202opening2" defer></script>
+  <script src="motion.js?v=20261202opening2" defer></script>
 </head>
 <body>
   <div class="opening" id="opening" hidden>
-    <div class="opening-flood" aria-hidden="true"></div>
-    <div class="opening-mark" aria-hidden="true">di<span>.</span></div>
+    <div class="opening-curtain" aria-hidden="true"><div class="opening-flood"></div></div>
+    <div class="opening-ripples" aria-hidden="true"><span></span><span></span></div>
+    <div class="opening-stage" aria-hidden="true"><div class="opening-flight"><div class="opening-mark">
+      <span class="opening-depth">di.</span><span class="opening-depth">di.</span><span class="opening-depth">di.</span><span class="opening-depth">di.</span><span class="opening-depth">di.</span><span class="opening-depth">di.</span>
+      <span class="opening-face">di<span class="opening-dot">.</span></span>
+      <span class="opening-face opening-face-home">di<span class="opening-dot">.</span></span>
+    </div></div></div>
     <svg class="opening-cursor" aria-hidden="true" viewBox="0 0 40 48"><path d="M4 3v34l9-8 7 15 7-4-7-14 13-1Z"/></svg>
     <button class="opening-skip" type="button">Saltar animación</button>
   </div>
@@ -48,9 +53,9 @@
         <div class="acciones"><a class="boton" href="#proyectos">Ver mis proyectos<svg class="icono" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a><a class="enlace" href="#contacto">Escríbeme</a></div>
       </div>
       <div class="hero-stack" aria-label="Vistas de mis proyectos">
-        <a href="#toyota" class="hero-layer hero-layer-toyota" aria-label="Explorar Toyota, reconstrucción conceptual"><div class="mini-bar"><strong>Vigilancia PRT</strong><span>Concepto</span></div><div class="mini-prt"><div><strong>24</strong><span>Accesos · Ejemplo</span></div><div><strong>02</strong><span>Casetas</span></div></div></a>
-        <a href="#excelsql" class="hero-layer hero-layer-excel" aria-label="Explorar ExcelSQL, reconstrucción conceptual"><div class="mini-bar"><strong>ExcelSQL</strong><span>Concepto</span></div><div class="mini-code"><b>CREATE TABLE</b> clientes (<br>&nbsp; id <b>INTEGER PRIMARY KEY</b>,<br>&nbsp; nombre <b>VARCHAR</b>(120)<br>);</div></a>
-        <a href="#flowy" class="hero-layer hero-layer-flowy" aria-label="Explorar Flowy"><img src="media/flowy-hero.webp" alt="Captura real de la interfaz musical de Flowy" width="1000" height="565" fetchpriority="high"></a>
+        <a href="#toyota" class="hero-layer hero-layer-toyota" aria-label="Explorar Toyota, reconstrucción conceptual"><div class="hero-card"><div class="mini-bar"><strong>Vigilancia PRT</strong><span>Concepto</span></div><div class="mini-prt"><div><strong>24</strong><span>Accesos · Ejemplo</span></div><div><strong>02</strong><span>Casetas</span></div></div></div></a>
+        <a href="#excelsql" class="hero-layer hero-layer-excel" aria-label="Explorar ExcelSQL, reconstrucción conceptual"><div class="hero-card"><div class="mini-bar"><strong>ExcelSQL</strong><span>Concepto</span></div><div class="mini-code"><b>CREATE TABLE</b> clientes (<br>&nbsp; id <b>INTEGER PRIMARY KEY</b>,<br>&nbsp; nombre <b>VARCHAR</b>(120)<br>);</div></div></a>
+        <a href="#flowy" class="hero-layer hero-layer-flowy" aria-label="Explorar Flowy"><div class="hero-card"><img src="media/flowy-hero.webp" alt="Captura real de la interfaz musical de Flowy" width="1000" height="565" fetchpriority="high"></div></a>
         <span class="hero-stack-label">Vistas conceptuales<br>y capturas reales.</span>
       </div>
     </section>

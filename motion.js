@@ -22,17 +22,35 @@
     media.add({desktop:'(min-width: 900px) and (min-height: 740px)',mobile:'(max-width: 899px), (max-height: 739px)',finePointer:'(hover: hover) and (pointer: fine)'},context=>{
       const desktop=context.conditions.desktop;
       const intro=gsap.timeline({defaults:{ease:'power4.out'}});
-      intro.from('.hero-letter',{yPercent:45,rotationX:-80,z:-80,opacity:.25,duration:.9,stagger:{each:.035,from:'start'},clearProps:'transform,opacity'})
-        .from('.hero-layer',{y:90,rotate:0,rotationX:18,rotationY:-12,z:-120,scale:.95,opacity:.3,duration:1.1,stagger:.13,clearProps:'opacity'},.12);
+      intro.from('.hero-letter',{yPercent:55,rotationX:-85,rotationY:-12,z:-100,opacity:.2,duration:.9,stagger:{amount:.3,ease:'power2.out'},clearProps:'transform,opacity'})
+        .from('.hero-rol',{y:26,rotationX:16,opacity:.4,duration:.8,clearProps:'transform,opacity'},.18)
+        .from('.introduccion',{y:16,opacity:.4,duration:.7,clearProps:'transform,opacity'},.28)
+        .from('.acciones',{opacity:.35,duration:.6,clearProps:'opacity'},.34);
       // Each project leaves the stack in a different direction as the work opens up.
-      gsap.timeline({scrollTrigger:{trigger:desktop?'.presentacion':'.hero-stack',start:desktop?'top top':'top 55%',end:desktop?'+=520':'bottom top',pin:desktop&&innerHeight>=740,pinSpacing:true,scrub:.8}})
+      const heroMotion=gsap.timeline({scrollTrigger:{trigger:desktop?'.presentacion':'.hero-stack',start:desktop?'top top':'top 55%',end:desktop?'+=520':'bottom top',pin:desktop&&innerHeight>=740,pinSpacing:true,scrub:.8}})
         .to('.hero-layer-toyota',{y:desktop?-95:-40,x:desktop?-45:-6,rotation:desktop?-12:-9,rotationY:-16,z:desktop?90:-35,ease:'none'},0)
         .to('.hero-layer-excel',{y:desktop?-35:-12,x:desktop?35:6,rotation:desktop?9:7,rotationY:12,z:desktop?45:-60,ease:'none'},0)
         .to('.hero-layer-flowy',{y:desktop?45:25,rotation:-7,rotationX:12,z:desktop?120:20,ease:'none'},0);
       gsap.from('.encabezado-seccion h2',{x:desktop?-65:-20,opacity:.3,duration:.9,ease:'power4.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.encabezado-seccion',start:'top 90%',once:true}});
       const focusCleanups=[];
+      const stack=document.querySelector('.hero-stack');
+      let scrollHeld=false,scrollReleaseTimer;
+      const releaseScroll=()=>{clearTimeout(scrollReleaseTimer);if(scrollHeld)heroMotion.scrollTrigger?.getTween()?.play();scrollHeld=false;};
+      const holdScroll=event=>{
+        if(!event.target.closest('a'))return;
+        clearTimeout(scrollReleaseTimer);scrollHeld=true;heroMotion.scrollTrigger?.getTween()?.pause();
+      };
+      const deferScroll=()=>{if(scrollHeld)scrollReleaseTimer=setTimeout(releaseScroll,250);};
+      stack.addEventListener('pointerdown',holdScroll,{passive:true});
+      stack.addEventListener('click',releaseScroll);
+      window.addEventListener('pointerup',deferScroll,{passive:true});
+      window.addEventListener('pointercancel',releaseScroll,{passive:true});
+      focusCleanups.push(()=>{
+        clearTimeout(scrollReleaseTimer);stack.removeEventListener('pointerdown',holdScroll);
+        stack.removeEventListener('click',releaseScroll);window.removeEventListener('pointerup',deferScroll);
+        window.removeEventListener('pointercancel',releaseScroll);
+      });
       if(desktop&&context.conditions.finePointer){
-        const stack=document.querySelector('.hero-stack');
         const rotateX=gsap.quickTo(stack,'rotationX',{duration:.5,ease:'power3.out'});
         const rotateY=gsap.quickTo(stack,'rotationY',{duration:.5,ease:'power3.out'});
         let bounds;
@@ -50,12 +68,12 @@
           stack.removeEventListener('pointerleave',rest);stack.removeEventListener('focusin',rest);
         });
       }
-      const assemble=(element,trigger,vars)=>{
+      const assemble=(element,trigger,vars,immediate=false)=>{
         if(!element)return;
         const {transformPerspective,...motion}=vars;
         // Perspective is a camera setting, not an entrance property to tween to zero.
         if(transformPerspective)gsap.set(element,{transformPerspective});
-        const tween=gsap.from(element,{...motion,duration:desktop?1.15:1,ease:'power4.out',clearProps:'transform,opacity',scrollTrigger:{trigger,start:'clamp(top 88%)',once:true}});
+        const tween=gsap.from(element,{...motion,duration:desktop?1.15:1,ease:'power4.out',clearProps:'transform,opacity',scrollTrigger:immediate?undefined:{trigger,start:'clamp(top 88%)',once:true}});
         let pressing=false,releaseTimer;
         const settle=()=>{clearTimeout(releaseTimer);pressing=false;tween.progress(1).pause();tween.scrollTrigger?.kill();};
         const focus=()=>{if(!pressing)settle();};
@@ -66,17 +84,26 @@
         // Freeze under the finger; only restore the final position after the click lands.
         const release=()=>{if(pressing)releaseTimer=setTimeout(settle,250);};
         const clicked=()=>{if(pressing)settle();};
-        element.addEventListener('focusin',focus);
-        element.addEventListener('pointerdown',press,{passive:true});
-        element.addEventListener('click',clicked);
+        const controls=element.closest('a')||element;
+        controls.addEventListener('focusin',focus);
+        controls.addEventListener('pointerdown',press,{passive:true});
+        controls.addEventListener('click',clicked);
         window.addEventListener('pointerup',release,{passive:true});
         window.addEventListener('pointercancel',release,{passive:true});
         focusCleanups.push(()=>{
-          clearTimeout(releaseTimer);element.removeEventListener('focusin',focus);
-          element.removeEventListener('pointerdown',press);element.removeEventListener('click',clicked);
+          clearTimeout(releaseTimer);controls.removeEventListener('focusin',focus);
+          controls.removeEventListener('pointerdown',press);controls.removeEventListener('click',clicked);
           window.removeEventListener('pointerup',release);window.removeEventListener('pointercancel',release);
         });
       };
+      // The inner card arrives; the outer link owns the independent scroll motion.
+      document.querySelectorAll('.hero-card').forEach((card,i)=>{
+        const alreadyVisible=card.parentElement.getBoundingClientRect().top<innerHeight*.88;
+        assemble(card,card.parentElement,{x:(i%2?1:-1)*(desktop?45:16),y:65,rotationX:26,rotationY:i%2?22:-22,z:-150,opacity:.3,transformPerspective:1400,delay:desktop?[0,.08,.13][i]:0},alreadyVisible);
+      });
+      document.querySelectorAll('.indice-proyectos a').forEach((link,i)=>{
+        assemble(link,link,{y:26,rotationX:-28,z:-45,opacity:.45,transformOrigin:'50% 100%',delay:desktop?[0,.04,.07,.1,.12,.14][i]:0});
+      });
       document.querySelectorAll('.case-heading').forEach(heading=>{
         assemble(heading.children[0],heading,{rotationX:desktop?24:20,y:55,opacity:.35,transformOrigin:'50% 100%'});
         assemble(heading.children[1],heading,{rotationY:desktop?-12:-8,x:desktop?45:0,y:35,opacity:.5});
@@ -126,22 +153,32 @@
     if(!opening||manualOff||preference.matches||location.hash||scrollY>50){opening?.remove();build();return;}
     opening.hidden=false;
     const mark=opening.querySelector('.opening-mark');
+    const flight=opening.querySelector('.opening-flight');
+    const layers=opening.querySelectorAll('.opening-depth');
+    const faces=opening.querySelectorAll('.opening-face');
     const cursor=opening.querySelector('.opening-cursor');
     const flood=opening.querySelector('.opening-flood');
-    const size=Math.hypot(innerWidth,innerHeight)*2;
-    gsap.set(flood,{width:size,height:size});
-    const destination=document.querySelector('.cabecera .marca').getBoundingClientRect();
-    const source=mark.getBoundingClientRect();
-    let done=false,watchdog;
+    const ripples=opening.querySelectorAll('.opening-ripples span');
+    const homeMark=document.querySelector('.cabecera .marca');
+    const originalVisibility=homeMark.style.visibility;
+    homeMark.style.visibility='hidden';
+    const diameter=Math.hypot(innerWidth,innerHeight)*1.08;
+    gsap.set(flood,{width:diameter,height:diameter,scale:.025});
+    gsap.set(layers,{z:i=>-(i+1)*7});
+    gsap.set(mark,{rotationY:-42,rotationX:18,z:-80,scale:.94});
+    gsap.set(ripples,{scale:.22,rotationX:60,rotationZ:i=>i?-22:22});
+    let done=false,revealed=false,watchdog;
+    const reveal=()=>{if(revealed)return;revealed=true;build();};
     const skip=()=>finishOpening?.(true);
     const keyboard=event=>{if(event.key==='Escape'||event.key==='Tab')skip();};
     finishOpening=(start=true)=>{
       if(done)return;done=true;clearTimeout(watchdog);
       openingTimeline?.kill();opening.remove();
+      homeMark.style.visibility=originalVisibility;
       window.removeEventListener('wheel',skip);window.removeEventListener('touchstart',skip);
       window.removeEventListener('keydown',keyboard);window.removeEventListener('resize',skip);
       finishOpening=null;
-      if(start)build();
+      if(start&&!revealed)reveal();
     };
     opening.querySelector('button').addEventListener('click',skip,{once:true});
     opening.addEventListener('click',skip,{once:true});
@@ -150,18 +187,33 @@
     window.addEventListener('keydown',keyboard);
     window.addEventListener('resize',skip,{once:true});
     watchdog=setTimeout(skip,4000);
-    openingTimeline=gsap.timeline({onComplete:skip});
-    openingTimeline.from(mark,{rotationY:-32,rotationX:12,z:-100,transformPerspective:900,opacity:.3,duration:.65,ease:'power4.out'})
-      .fromTo(cursor,{x:Math.min(innerWidth*.32,360),y:Math.min(innerHeight*.28,220),rotation:-16,opacity:0},{x:-3,y:-3,rotation:0,opacity:1,duration:.85,ease:'power3.inOut'},.2)
-      .to(cursor,{scale:.82,duration:.1,ease:'power2.out'},1.05)
-      .to(mark,{scale:.94,duration:.1,ease:'power2.out'},1.05)
-      .to(cursor,{scale:1,opacity:0,duration:.25,ease:'power2.out'},1.15)
-      .set(flood,{opacity:1},1.12)
-      .to(flood,{scale:1,duration:.9,ease:'power3.inOut'},1.12)
-      .to(mark,{color:'#173f35',duration:.12,ease:'power2.out'},1.25)
-      .to(mark.querySelector('span'),{color:'#6c8b46',duration:.12,ease:'power2.out'},1.25)
-      .to(mark,{x:destination.x+destination.width/2-source.x-source.width/2,y:destination.y+destination.height/2-source.y-source.height/2,scale:destination.height/source.height,duration:.8,ease:'power3.inOut'},1.25)
-      .to(opening,{opacity:0,duration:.25,ease:'power2.out'},1.95);
+    // Logo -> cursor impact -> waves -> header. The page starts under the fading curtain.
+    openingTimeline=gsap.timeline({defaults:{ease:'power3.out'},onComplete:skip});
+    openingTimeline.addLabel('impact',1.02).addLabel('handoff',1.52)
+      .to(mark,{rotationY:0,rotationX:0,z:0,scale:1,duration:.85},0)
+      .to(layers,{z:i=>-(i+1)*2,duration:.65},.18)
+      .fromTo(cursor,{x:Math.min(innerWidth*.32,360),y:Math.min(innerHeight*.26,220),rotation:-18,opacity:0},{x:-3.4,y:-2.6,rotation:0,opacity:1,duration:.72,ease:'power3.inOut'},.3)
+      .to(cursor,{scale:.84,duration:.1},'impact')
+      .to(mark,{z:-24,rotationX:-6,rotationY:5,scale:.96,duration:.12},'impact')
+      .to(mark,{z:0,rotationX:0,rotationY:0,scale:1,duration:.4},'impact+=.12')
+      .to(cursor,{scale:1,x:18,y:15,opacity:0,duration:.25},'impact+=.12')
+      .set(ripples,{opacity:.8},'impact+=.03')
+      .to(ripples,{scale:1.6,rotationX:0,rotationZ:0,duration:.9,stagger:.08},'impact+=.03')
+      .to(ripples,{opacity:0,duration:.55,stagger:.08},'impact+=.23')
+      .set(flood,{opacity:1},'impact+=.16')
+      .to(flood,{scale:1,duration:.86,ease:'power3.inOut'},'impact+=.16')
+      .to(faces[0],{opacity:0,duration:.2},'handoff-=.08')
+      .to(faces[1],{opacity:1,duration:.2},'handoff-=.08')
+      .to(layers,{opacity:0,duration:.18},'handoff')
+      .to(flight,{
+        x:()=>{const rect=homeMark.getBoundingClientRect();return rect.x+rect.width/2-innerWidth/2;},
+        y:()=>{const rect=homeMark.getBoundingClientRect();return rect.y+rect.height/2-innerHeight/2;},
+        scale:()=>homeMark.getBoundingClientRect().width/mark.offsetWidth,
+        duration:.8,ease:'power3.inOut'
+      },'handoff')
+      .call(reveal,[],1.85)
+      .to('.opening-curtain',{opacity:0,duration:.4},1.85)
+      .to('.opening-skip',{opacity:0,duration:.2},2.1);
   }
   launch();
   let frame;
