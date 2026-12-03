@@ -100,8 +100,14 @@
         assemble(heading.children[1],heading,{rotationY:desktop?-12:-8,x:desktop?45:0,y:35,opacity:.5});
       });
       document.querySelectorAll('.case-stage').forEach((stage,i)=>{
-        assemble(stage.querySelector('.studio'),stage,{rotationX:desktop?18:14,rotationY:desktop?(i?-16:16):(i?-12:12),z:desktop?-180:-100,y:desktop?100:55,scale:.96,opacity:.5,transformOrigin:'50% 80%'});
+        const studio=stage.querySelector('.studio');
+        assemble(studio,stage,{rotationX:desktop?18:14,rotationY:desktop?(i?-16:16):(i?-12:12),z:desktop?-180:-100,y:desktop?100:55,scale:.96,opacity:.5,transformOrigin:'50% 80%'});
+        // Independent planes meet inside the window; controls settle on interaction.
+        assemble(studio.querySelector('.studio-bar'),stage,{rotationX:-38,y:-26,z:50,opacity:.3,transformOrigin:'50% 0%',delay:.1});
+        assemble(studio.querySelector('.studio-tabs'),stage,{rotationY:desktop?-55:0,rotationX:desktop?0:-40,x:desktop?-26:0,y:desktop?0:-16,z:-65,opacity:.3,transformOrigin:desktop?'0% 50%':'50% 0%',delay:.18});
+        assemble(studio.querySelector('.studio-content'),stage,{rotationY:i?-14:14,rotationX:8,y:40,z:-120,opacity:.3,delay:.26});
       });
+      assemble(document.querySelector('.mds-feature-header'),'.mds-feature-header',{rotationX:30,y:50,opacity:.4,transformPerspective:1400,transformOrigin:'50% 100%'});
       assemble(document.querySelector('.mds-demo'),'.mds-demo',{rotationX:desktop?16:12,rotationY:desktop?0:-10,y:desktop?70:50,z:desktop?-120:-100,opacity:.5,transformPerspective:1600});
       gsap.from('.activity-list li',{x:30,opacity:.2,duration:.6,stagger:.12,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'.activity-list',start:'clamp(top 88%)',once:true}});
       const theater=document.querySelector('.data-theater');
@@ -130,6 +136,13 @@
           assemble(phone,phone,{rotationY:i?18:-18,rotationX:12,z:-110,y:55,scale:.96,opacity:.5,transformPerspective:1100});
         });
       }
+      document.querySelectorAll('.food-phone').forEach(phone=>{
+        const photo=phone.querySelector('img');
+        assemble(photo,phone,{rotationX:18,rotationY:-12,y:28,z:-70,scale:1.08,opacity:.5,transformPerspective:1000,delay:.2});
+      });
+      document.querySelectorAll('.proyecto-descripcion').forEach(description=>{
+        assemble(description,description,{rotationX:-24,y:35,z:-65,opacity:.4,transformPerspective:1200,transformOrigin:'50% 0%'});
+      });
       document.querySelectorAll('.servicios article').forEach((service,i)=>{
         assemble(service,service,{rotationY:(i%2?-1:1)*(desktop?24:18),rotationX:8,z:-65,y:35,opacity:.4});
       });
@@ -150,6 +163,7 @@
     const cursor=opening.querySelector('.opening-cursor');
     const flood=opening.querySelector('.opening-flood');
     const ripples=opening.querySelectorAll('.opening-ripples span');
+    const orbits=opening.querySelectorAll('.opening-orbits span');
     const homeMark=document.querySelector('.cabecera .marca');
     const originalVisibility=homeMark.style.visibility;
     homeMark.style.visibility='hidden';
@@ -158,6 +172,11 @@
     gsap.set(layers,{z:i=>-(i+1)*7});
     gsap.set(mark,{rotationY:-42,rotationX:18,z:-80,scale:.94});
     gsap.set(ripples,{scale:.22,rotationX:60,rotationZ:i=>i?-22:22});
+    gsap.set(orbits,{rotationX:i=>[62,-58,70][i],rotationY:i=>[-28,32,12][i],rotationZ:i=>[20,-35,70][i],scale:.8});
+    // This is an actual SVG on every screen, not a mouse-only cursor effect.
+    const cursorX=Math.min(innerWidth*.27,300,innerWidth/2-64);
+    const cursorY=Math.min(innerHeight*.23,190);
+    gsap.set(cursor,{x:cursorX,y:cursorY,rotation:-18,opacity:1});
     let done=false,revealed=false,watchdog;
     const reveal=()=>{if(revealed)return;revealed=true;build();};
     const skip=()=>finishOpening?.(true);
@@ -169,12 +188,19 @@
       const size=Math.hypot(innerWidth,innerHeight)*1.08;
       gsap.set(flood,{width:size,height:size});
     };
+    const visibility=()=>{
+      clearTimeout(watchdog);
+      if(document.hidden){openingTimeline?.pause();return;}
+      openingTimeline?.play();
+      watchdog=setTimeout(skip,4500);
+    };
     finishOpening=(start=true)=>{
       if(done)return;done=true;clearTimeout(watchdog);
       openingTimeline?.kill();opening.remove();
       homeMark.style.visibility=originalVisibility;
       window.removeEventListener('wheel',skip);window.removeEventListener('scroll',scrolled);
       window.removeEventListener('keydown',keyboard);window.removeEventListener('resize',resized);
+      document.removeEventListener('visibilitychange',visibility);
       finishOpening=null;
       if(start&&!revealed)reveal();
     };
@@ -183,17 +209,20 @@
     window.addEventListener('scroll',scrolled,{passive:true});
     window.addEventListener('keydown',keyboard);
     window.addEventListener('resize',resized);
-    watchdog=setTimeout(skip,4000);
+    document.addEventListener('visibilitychange',visibility);
     // Logo -> cursor impact -> waves -> header. The page starts under the fading curtain.
-    openingTimeline=gsap.timeline({defaults:{ease:'power3.out'},onComplete:skip});
-    openingTimeline.addLabel('impact',1.02).addLabel('handoff',1.52)
+    openingTimeline=gsap.timeline({defaults:{ease:'power3.out'},paused:document.hidden,onComplete:skip});
+    openingTimeline.addLabel('impact',1.28).addLabel('handoff',1.86)
       .to(mark,{rotationY:0,rotationX:0,z:0,scale:1,duration:.85},0)
       .to(layers,{z:i=>-(i+1)*2,duration:.65},.18)
-      .fromTo(cursor,{x:Math.min(innerWidth*.32,360),y:Math.min(innerHeight*.26,220),rotation:-18,opacity:0},{x:-3.4,y:-2.6,rotation:0,opacity:1,duration:.72,ease:'power3.inOut'},.3)
+      .to(orbits,{opacity:.65,scale:1,rotationZ:i=>[80,35,120][i],duration:.95,stagger:.06},0)
+      .to(cursor,{x:-4,y:-3,rotation:0,duration:.85,ease:'power3.inOut'},.2)
       .to(cursor,{scale:.84,duration:.1},'impact')
       .to(mark,{z:-24,rotationX:-6,rotationY:5,scale:.96,duration:.12},'impact')
       .to(mark,{z:0,rotationX:0,rotationY:0,scale:1,duration:.4},'impact+=.12')
-      .to(cursor,{scale:1,x:18,y:15,opacity:0,duration:.25},'impact+=.12')
+      .to(cursor,{scale:1,duration:.12},'impact+=.12')
+      .to(cursor,{x:28,y:22,opacity:0,duration:.3},'impact+=.35')
+      .to(orbits,{rotationX:0,rotationY:0,scale:1.45,opacity:0,duration:.7,stagger:.04},'impact')
       .set(ripples,{opacity:.8},'impact+=.03')
       .to(ripples,{scale:1.6,rotationX:0,rotationZ:0,duration:.9,stagger:.08},'impact+=.03')
       .to(ripples,{opacity:0,duration:.55,stagger:.08},'impact+=.23')
@@ -208,9 +237,10 @@
         scale:()=>homeMark.getBoundingClientRect().width/mark.offsetWidth,
         duration:.8,ease:'power3.inOut'
       },'handoff')
-      .call(reveal,[],1.85)
-      .to('.opening-curtain',{opacity:0,duration:.4},1.85)
-      .to('.opening-skip',{opacity:0,duration:.2},2.1);
+      .call(reveal,[],2.19)
+      .to('.opening-curtain',{opacity:0,duration:.4},2.19)
+      .to('.opening-skip',{opacity:0,duration:.2},2.4);
+    visibility();
   }
   launch();
   let frame;
