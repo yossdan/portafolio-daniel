@@ -174,7 +174,3 @@
 
 .mds-demo button { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, scale 160ms ease; }
 .mds-demo button:active { scale: .97; }
-@media (prefers-reduced-motion: reduce) {
-  .mds-demo button { transition: none; }
-  .mds-demo button:active { scale: 1; }
-}

@@ -18,7 +18,7 @@ Para mostrar cómo funciona MDS, incluí una demostración interactiva con gráf
 
 Las vistas nuevas usan datos ficticios y no se conectan a los sistemas originales. El diagrama de ExcelSQL y el dashboard de Toyota son propuestas visuales. Los enlaces de ExcelSQL y Foody llevan a sus repositorios.
 
-Las animaciones están hechas con GSAP. Se pueden reducir desde el botón de la página y también respetan la preferencia del sistema.
+Las animaciones están hechas con GSAP y se muestran tanto en computadora como en celular.
 
 ## Cómo abrirlo en tu equipo
 
@@ -28,4 +28,4 @@ El portafolio está hecho con HTML, CSS y JavaScript. Puedes descargar este repo
 
 Si quieres hablar de algún proyecto, puedes escribirme a [danielasphalt8@gmail.com](mailto:danielasphalt8@gmail.com).
 
-Al entrar, un cursor pulsa mi logo y una onda abre el portafolio. Las vistas de los proyectos se acomodan con perspectiva al bajar. Puedes saltar la entrada o reducir el movimiento con el botón de la página.
+Al entrar, un cursor pulsa mi logo y una onda abre el portafolio. Las vistas de los proyectos se acomodan con perspectiva al bajar. Puedes saltar la entrada para ir directo al contenido.

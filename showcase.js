@@ -1,8 +1,7 @@
 (() => {
   'use strict';
-  const reduced = () => document.documentElement.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   function transition(panel) {
-    if (!window.gsap || reduced()) return;
+    if (!window.gsap) return;
     gsap.killTweensOf(panel);
     gsap.fromTo(panel, {opacity:.35, y:14}, {opacity:1,y:0,duration:.38,ease:'power3.out',clearProps:'transform,opacity'});
     const wire = panel.querySelector('.relation-wire');

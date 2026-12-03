@@ -12,6 +12,7 @@
   let viewerRequest = 0;
   let imageLoader = null;
   let viewerStatus = null;
+  let viewerTween = null;
 
   // Acepta enlaces web y rutas relativas; nunca ejecuta código de una URL.
   function safeURL(value, onlyWeb = false) {
@@ -80,10 +81,11 @@
     imageLoader = null;
   }
 
-  function openImage(src, alt, caption, trigger) {
+  function openImage(src, alt, caption, trigger, animate = true) {
     if (!hasViewer) return;
     const request = ++viewerRequest;
     cancelImageLoader();
+    viewerTween?.kill();
     returnFocus = trigger;
     largeTitle.textContent = caption;
     largeImage.alt = alt;
@@ -104,6 +106,12 @@
       largeImage.hidden = false;
       viewerStatus.hidden = true;
       imageLoader = null;
+      if (animate && window.gsap) {
+        gsap.set(largeImage, { transformPerspective: 1200 });
+        viewerTween = gsap.fromTo(largeImage,
+          { rotationY: -14, rotationX: 5, z: -100, scale: .94, opacity: .5 },
+          { rotationY: 0, rotationX: 0, z: 0, scale: 1, opacity: 1, duration: .55, ease: 'power3.out', clearProps: 'transform,opacity' });
+      }
     };
     loader.onerror = () => {
       if (request !== viewerRequest || !dialog.open) return;
@@ -129,6 +137,8 @@
     dialog.addEventListener("close", () => {
       ++viewerRequest;
       cancelImageLoader();
+      viewerTween?.kill();
+      if (window.gsap) gsap.set(largeImage, { clearProps: 'transform,opacity' });
       document.body.classList.remove("visor-abierto");
       largeImage.removeAttribute("src");
       largeImage.hidden = true;
@@ -177,12 +187,13 @@
     selector.setAttribute("aria-label", `Elegir vista de ${title}`);
     let active = 0;
     let renderRequest = 0;
+    let mediaTween = null;
     const selectors = media.map((item, index) => {
       const label = item.label || `${item.type === "image" ? "Captura" : "Video"} ${index + 1}`;
       const button = node("button", "", label);
       button.type = "button";
       button.setAttribute("aria-label", `${label} de ${title}`);
-      button.addEventListener("click", () => show(index));
+      button.addEventListener("click", event => show(index, event.detail > 0));
       selector.append(button);
       return button;
     });
@@ -190,8 +201,11 @@
     selector.hidden = media.length < 2;
     gallery.append(stage, bar, selector);
 
-    function show(index) {
+    function show(index, animate = false) {
       const request = ++renderRequest;
+      const direction = index >= active ? 1 : -1;
+      mediaTween?.kill();
+      mediaTween = null;
       // Libera el video anterior y detiene su descarga al cambiar de vista.
       const previousVideo = stage.querySelector("video");
       if (previousVideo) {
@@ -229,10 +243,20 @@
         image.alt = alt;
         image.loading = "lazy";
         image.decoding = "async";
+        image.addEventListener('load', () => {
+          if (!animate || !window.gsap || request !== renderRequest || hasFailed) return;
+          gsap.set(image, { transformPerspective: 1000, transformOrigin: direction > 0 ? '100% 50%' : '0% 50%' });
+          mediaTween = gsap.fromTo(image,
+            { rotationY: direction * 24, rotation: direction, z: -65, x: direction * 16, opacity: .5 },
+            { rotationY: 0, rotation: 0, z: 0, x: 0, opacity: 1, duration: .6, ease: 'power3.out', clearProps: 'transform,opacity,transformOrigin' });
+        }, { once: true });
         image.addEventListener("error", failed, { once: true });
         image.src = item.src;
         control.replaceChildren(image, node("span", "", "Ampliar imagen"));
-        if (hasViewer) control.addEventListener("click", () => openImage(item.src, alt, `${title} · ${label}`, control));
+        const settleImage = () => mediaTween?.progress(1).pause();
+        control.addEventListener('pointerdown', settleImage, { passive: true });
+        control.addEventListener('focusin', settleImage);
+        if (hasViewer) control.addEventListener("click", event => openImage(item.src, alt, `${title} · ${label}`, control, event.detail > 0));
         stage.append(control);
       } else if (item.type === "video") {
         const video = node("video");
@@ -258,8 +282,8 @@
       }
     }
 
-    previous.addEventListener("click", () => show(active - 1));
-    next.addEventListener("click", () => show(active + 1));
+    previous.addEventListener("click", event => show(active - 1, event.detail > 0));
+    next.addEventListener("click", event => show(active + 1, event.detail > 0));
     show(0);
   });
 })();

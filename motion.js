@@ -3,21 +3,12 @@
   const {gsap,ScrollTrigger}=window;
   if(!gsap||!ScrollTrigger)return;
   gsap.registerPlugin(ScrollTrigger);
-  const preference=matchMedia('(prefers-reduced-motion: reduce)');
-  const toggle=document.getElementById('motion-toggle');
-  let media,manualOff=false;
+  let media;
   const opening=document.getElementById('opening');
   let openingTimeline,finishOpening;
-  try{manualOff=localStorage.getItem('portfolio-motion')==='off';}catch{}
   function build(){
     media?.revert();
-    const off=manualOff||preference.matches;
-    if(off && finishOpening)finishOpening(false);
-    document.documentElement.dataset.motion=off?'off':'on';
-    toggle.hidden=false;toggle.setAttribute('aria-pressed',String(off));
-    toggle.textContent=preference.matches?'Movimiento reducido por tu sistema':off?'Activar animaciones':'Reducir movimiento';
-    toggle.disabled=preference.matches;
-    if(off){gsap.killTweensOf('.studio-panel,.relation-wire,[data-capture-step]');gsap.set('.studio-panel,.relation-wire,[data-capture-step]',{clearProps:'transform,opacity,strokeDasharray,strokeDashoffset'});ScrollTrigger.refresh();return;}
+    document.documentElement.dataset.motion='on';
     media=gsap.matchMedia();
     media.add({desktop:'(min-width: 900px) and (min-height: 740px)',mobile:'(max-width: 899px), (max-height: 739px)',finePointer:'(hover: hover) and (pointer: fine)'},context=>{
       const desktop=context.conditions.desktop;
@@ -147,11 +138,11 @@
       return ()=>focusCleanups.forEach(cleanup=>cleanup());
     });
   }
-  toggle.addEventListener('click',()=>{manualOff=!manualOff;try{localStorage.setItem('portfolio-motion',manualOff?'off':'on');}catch{}build();});
-  preference.addEventListener('change',build);
   function launch(){
-    if(!opening||manualOff||preference.matches||location.hash||scrollY>50){opening?.remove();build();return;}
+    const deepLink=location.hash&&!['#inicio','#contenido'].includes(location.hash);
+    if(!opening||deepLink||scrollY>50){opening?.remove();build();return;}
     opening.hidden=false;
+    const openingWidth=innerWidth,openingScroll=scrollY;
     const mark=opening.querySelector('.opening-mark');
     const flight=opening.querySelector('.opening-flight');
     const layers=opening.querySelectorAll('.opening-depth');
@@ -171,21 +162,27 @@
     const reveal=()=>{if(revealed)return;revealed=true;build();};
     const skip=()=>finishOpening?.(true);
     const keyboard=event=>{if(event.key==='Escape'||event.key==='Tab')skip();};
+    const scrolled=()=>{if(Math.abs(scrollY-openingScroll)>8)skip();};
+    const resized=()=>{
+      if(Math.abs(innerWidth-openingWidth)>1){skip();return;}
+      // Mobile browser bars change height without changing the page orientation.
+      const size=Math.hypot(innerWidth,innerHeight)*1.08;
+      gsap.set(flood,{width:size,height:size});
+    };
     finishOpening=(start=true)=>{
       if(done)return;done=true;clearTimeout(watchdog);
       openingTimeline?.kill();opening.remove();
       homeMark.style.visibility=originalVisibility;
-      window.removeEventListener('wheel',skip);window.removeEventListener('touchstart',skip);
-      window.removeEventListener('keydown',keyboard);window.removeEventListener('resize',skip);
+      window.removeEventListener('wheel',skip);window.removeEventListener('scroll',scrolled);
+      window.removeEventListener('keydown',keyboard);window.removeEventListener('resize',resized);
       finishOpening=null;
       if(start&&!revealed)reveal();
     };
     opening.querySelector('button').addEventListener('click',skip,{once:true});
-    opening.addEventListener('click',skip,{once:true});
     window.addEventListener('wheel',skip,{passive:true,once:true});
-    window.addEventListener('touchstart',skip,{passive:true,once:true});
+    window.addEventListener('scroll',scrolled,{passive:true});
     window.addEventListener('keydown',keyboard);
-    window.addEventListener('resize',skip,{once:true});
+    window.addEventListener('resize',resized);
     watchdog=setTimeout(skip,4000);
     // Logo -> cursor impact -> waves -> header. The page starts under the fading curtain.
     openingTimeline=gsap.timeline({defaults:{ease:'power3.out'},onComplete:skip});
